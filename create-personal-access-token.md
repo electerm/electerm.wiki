@@ -1,1 +1,1 @@
-todo
+1. Login to github, goto https://github.com/settings/tokens/new to create new personal access token with gist scope only, and make sure to copy your new personal access token. You won’t be able to see it again!
