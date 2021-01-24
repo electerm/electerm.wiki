@@ -8,4 +8,4 @@
 
 - Mac: `rm -rf ~/Library/Application\ Support/electerm*`
 - Linux: `rm -rf ~/.config/electerm`
-- Windows: 删除 `%APPDATA%\electerm`
+- Windows: delete `%APPDATA%\electerm`
