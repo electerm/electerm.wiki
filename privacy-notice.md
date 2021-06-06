@@ -1,0 +1,1 @@
+Electerm do not collect any data, and certainly do not upload any data to any place.
