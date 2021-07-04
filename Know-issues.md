@@ -5,3 +5,5 @@ List known issues here. Update: 2021-01-20
 - [Snap] The snap release local terminal may not support sudo
 - [Support full screen in mac, snap in windows] You can try turn on use system menu bar in settings.
 - [Command line use] Check https://github.com/electerm/electerm/wiki/Command-line-usage
+- [sz/rz] May encounter error when transfer big file
+- [sftp] Do not support transfering folders with many sub folders
