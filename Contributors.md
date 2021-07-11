@@ -1,0 +1,2 @@
+- [electerm](https://github.com/electerm/electerm/graphs/contributors)
+- [electerm-locales](https://github.com/electerm/electerm-locales)
