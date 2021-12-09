@@ -1,1 +1,1 @@
-Electerm use google analytics to track use data.
+Electerm do not track any user data.
