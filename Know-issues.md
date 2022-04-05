@@ -1,5 +1,6 @@
 List known issues here. Update: 2021-10-31
 
+- [IME] Some input method like sougou may not work for electerm
 - [Mac] The mac-arm release may not work, still in experimental build phase.
 - [Serialport] Drop Serialport after v1.10.14, you can use v1.10.14 if you need it.
 - [Support full screen in mac, snap in windows] You can try turn on use system menu bar in settings.
