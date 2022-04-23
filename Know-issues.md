@@ -1,6 +1,7 @@
 List known issues here. Update: 2021-10-31
 
 - [IME] Some input method like sougou may not work for electerm(某些输入法如搜狗不支持)
+- `Edit with...` menu, only some apps supported, like `code` (vscode), do not support absolute path, like `/xxx/vs code`.
 - [Mac] The mac-arm release may not work, still in experimental build phase.
 - [Support full screen in mac, snap in windows] You just need to turn on use system menu bar in settings.
 - [Command line use] Check https://github.com/electerm/electerm/wiki/Command-line-usage
