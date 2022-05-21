@@ -4,4 +4,4 @@ Login to github, goto https://github.com/settings/tokens/new to create new perso
 
 ## About Gist ID
 
-If do not provide gist ID, electerm would create one personal secret gist, you could use existing gist, or create new secret gist from https://gist.github.com/
+If do not provide gist ID, electerm would create one personal secret gist, you could use existing gist, or create new secret gist from https://gist.github.com/, you can get gist id from url, url is like `https://gist.github.com/your-name/xxxxxxxx`, `xxxxxxxx` would be gist ID.
