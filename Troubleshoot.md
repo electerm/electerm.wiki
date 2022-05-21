@@ -9,3 +9,12 @@
 - Mac: `rm -rf ~/Library/Application\ Support/electerm*`
 - Linux: `rm -rf ~/.config/electerm`
 - Windows: delete `%APPDATA%\electerm`
+
+## Dev in Ubuntu
+By [damosse31](https://github.com/electerm/electerm/commits?author=damosse31)
+
+If you encounter some errors when running ```npm run app``` like ```libatk1.0.so.0: cannot open shared object file``` or ```libgtk-3.so.0: cannot open shared object file``` you need to install some required libraries (example for Ubuntu in WSL 2) :
+
+```bash
+sudo apt install libatk1.0-0 libatk1.0-dev libatk-bridge2.0-0 libatk-bridge2.0-dev libgtk-3-0 libgtk-3-dev
+```
