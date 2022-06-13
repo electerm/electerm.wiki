@@ -1,1 +1,1 @@
-Electerm do not track any user data.
+Electerm track use statics with google analytics, no [personally identifiable information](https://support.google.com/analytics/answer/7686480) is collected.
