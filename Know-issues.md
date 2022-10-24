@@ -1,8 +1,9 @@
 List known issues here. Update: 2021-10-31
 
 - [connection lost after some time]
+
 from [markvandennieuwenhuizen](https://github.com/markvandennieuwenhuizen)
-[10 hours ago](https://github.com/electerm/electerm/discussions/2655#discussioncomment-3951065)
+
 Creating `~/.ssh/config` with this contents kept my connection alive.
 ```config
 Host *
