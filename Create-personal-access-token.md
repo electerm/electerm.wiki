@@ -8,4 +8,4 @@ If do not provide gist ID, electerm would create one personal secret gist, you c
 
 ## About Encrypt password
 
-Make sure you remember it, or would lose the bookmark data in secret gist forever.
+It is optional, if you use it, make sure you remember it, or would lose the bookmark data in secret gist forever.
