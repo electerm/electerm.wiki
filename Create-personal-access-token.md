@@ -1,6 +1,6 @@
 ## About personal access token
 
-Login to github, goto https://github.com/settings/tokens/new to create new personal access token `with gist scope` only, and make sure to copy your new personal access token. You won’t be able to see it again!
+Login to github, goto https://github.com/settings/tokens/new to create new personal access token ***with gist scope*** only, and make sure to copy your new personal access token. You won’t be able to see it again!
 
 ## About Gist ID
 
