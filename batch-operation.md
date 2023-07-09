@@ -1,5 +1,7 @@
 Click batch operation button on left sidebar, would open batch operation panel, user can input formmated batch operations, and execute, electerm would run the operations one by one, could set command to run, file/folder to upload/download in one operation. User can load operations from csv file.
 
+![Screen Shot 2023-07-09 at 16 30 37](https://github.com/electerm/electerm/assets/1641949/b50dc285-6cdd-4477-82c8-1cd87ca1bae9)
+
 Operation examples:
 
 ```
