@@ -14,7 +14,7 @@ method: POST, should return "ok", only when successfully get user id from jwtDat
 
 Check example sync server apps:
 
-- [electerm-sync-server-vercel](https://github.com/electerm/electerm-sync-server-vercel)(recommanded): sync with free vercel and cloud mongodb service
+- [electerm-sync-server-vercel](https://github.com/electerm/electerm-sync-server-vercel)(recommanded): sync with free [vercel](https://vercel.com) app and [cloud mongodb service](https://cloud.mongodb.com)
 - [electerm-sync-server-python](https://github.com/electerm/electerm-sync-server-python)
 - [electerm-sync-server-rust](https://github.com/electerm/electerm-sync-server-rust)
 - [electerm-sync-server-node](https://github.com/electerm/electerm-sync-server-node)
