@@ -8,9 +8,9 @@ user id: custom user id
 ![Screen Shot 2023-07-14 at 09 07 09](https://github.com/electerm/electerm/assets/1641949/af1dcabf-f0e8-44c6-a060-b3b6a8b98ae6)
 
 
-method: PUT, should store request body json data, get user id from jwtData.id
-method: GET, should return stored electerm sync data, get user id from jwtData.id
-method: POST, should return "ok", only when successfully get user id from jwtData.id
+- method: PUT, should store request body json data, get user id from jwtData.id
+- method: GET, should return stored electerm sync data as json, get user id from jwtData.id
+- method: POST, should return "ok", only when successfully get user id from jwtData.id
 
 Check example sync server apps:
 
