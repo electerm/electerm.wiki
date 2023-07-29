@@ -7,6 +7,11 @@ Connect ssh server from command line, examples:
      electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX Server"
      
 
+     ### other params
+
+     - server port:
+     electerm -sp 30976
+
 Options:
   -V, --version                   output the version number
   -t, --title [Tab Name]          Specify the title of the new tab
