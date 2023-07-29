@@ -1,16 +1,15 @@
 ```sh
 Usage: electerm [options] sshServer
 
-Connect ssh server from command line, examples:
-     electerm user@xx.com
-     electerm user@xx.com:22
-     electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX Server"
-     
+### Connect ssh server from command line, examples:
+- electerm user@xx.com
+- electerm user@xx.com:22
+- electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX Server"
 
-     ### other params
+### Other params
 
-     - server port:
-     electerm -sp 30976
+- server port:
+electerm -sp 30976
 
 Options:
   -V, --version                   output the version number
