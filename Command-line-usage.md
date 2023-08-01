@@ -1,24 +1,32 @@
 ```sh
 Usage: electerm [options] sshServer
 
-### Connect ssh server from command line, examples:
+
+### Connect ssh server from command line examples:
 - electerm user@xx.com
 - electerm user@xx.com:22
-- electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX Server"
+- electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX
+Server"
 
-### Other params
+### Other params examples:
 
 - server port:
 electerm -sp 30976
 
+- load and run batch operation from csv file:
+electerm -bo "/home/root/works.csv"
+
+
 Options:
-  -V, --version                   output the version number
-  -t, --title [Tab Name]          Specify the title of the new tab
-  -nw, --new-window               Open this connection using standalone window
-  -l, --user <user>               specify a login name
-  -P, --port <port>               specify ssh port
-  -i, --private-key-path <path>   specify an SSH private key path
-  -ps, --passphrase <passphrase>  specify an SSH private key passphrase
-  -pw, --password <password>      specify ssh server password
-  -h, --help                      display help for command
+  -V, --version                    output the version number
+  -t, --title [Tab Name]           Specify the title of the new tab
+  -nw, --new-window                Open this connection using standalone window
+  -l, --user <user>                specify a login name
+  -P, --port <port>                specify ssh port
+  -bo, --batch-op <batchOpFile>    load and run batch operation from csv file
+  -sp, --server-port <serverPort>  specify server port, default is
+  -i, --private-key-path <path>    specify an SSH private key path
+  -ps, --passphrase <passphrase>   specify an SSH private key passphrase
+  -pw, --password <password>       specify ssh server password
+  -h, --help                       display help for command
 ```
