@@ -1,1 +1,1 @@
-Electerm track use statistics with google analytics, no [personally identifiable information](https://support.google.com/analytics/answer/7686480) is collected,  no boomarks detail/user/credential data is collected.
+No user info data is collected.
