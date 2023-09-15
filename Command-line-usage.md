@@ -28,5 +28,6 @@ Options:
   -i, --private-key-path <path>    specify an SSH private key path
   -ps, --passphrase <passphrase>   specify an SSH private key passphrase
   -pw, --password <password>       specify ssh server password
+  -so, --sftp-only <sftpOnly>      only show sftp panel
   -h, --help                       display help for command
 ```
