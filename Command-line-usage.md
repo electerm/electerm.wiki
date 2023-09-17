@@ -5,6 +5,7 @@ Usage: electerm [options] sshServer
 ### Connect ssh server from command line examples:
 - electerm user@xx.com
 - electerm user@xx.com:22
+- electerm --password password --set-env "SECRET=xxx USER=hhhh" user@xx.com:22
 - electerm -l user -P 22 -i /path/to/private-key -pw password xx.com -T -t "XX
 Server"
 
@@ -28,6 +29,7 @@ Options:
   -i, --private-key-path <path>    specify an SSH private key path
   -ps, --passphrase <passphrase>   specify an SSH private key passphrase
   -pw, --password <password>       specify ssh server password
+  -se, --set-env <setEnv>          specify envs
   -so, --sftp-only <sftpOnly>      only show sftp panel
   -h, --help                       display help for command
 ```
