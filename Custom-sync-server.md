@@ -1,8 +1,9 @@
 
-In electerm sync panel, other than use github or gitee secret gist, could use a custom service to sync electerm data
-API url: your-custom-web-service-url
-jwt secret: your jwt secret to verify request and extract user id
-user id: custom user id
+In electerm sync panel, other than use github or gitee secret gist, could use a custom service to sync electerm data:
+
+- API url: your-custom-web-service-url
+- jwt secret: your jwt secret to verify request and extract user id
+- user id: custom user id
 
 ![Screen Shot 2023-07-14 at 09 07 09](https://github.com/electerm/electerm/assets/1641949/af1dcabf-f0e8-44c6-a060-b3b6a8b98ae6)
 
