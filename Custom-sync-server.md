@@ -1,4 +1,3 @@
-!!!not deployed yet!!!
 
 In electerm sync panel, other than use github or gitee secret gist, could use a custom service to sync electerm data
 API url: your-custom-web-service-url
