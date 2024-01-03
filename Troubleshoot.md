@@ -8,7 +8,7 @@
 
 - Mac: `rm -rf ~/Library/Application\ Support/electerm*`
 - Linux: `rm -rf ~/.config/electerm`
-- Windows: delete `%APPDATA%\electerm`
+- Windows: delete `C:\Users\your-user-name\AppData\Roaming\electerm`
 
 ## Dev in Ubuntu
 By [damosse31](https://github.com/electerm/electerm/commits?author=damosse31)
