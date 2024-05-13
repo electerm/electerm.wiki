@@ -1,10 +1,10 @@
-## Run electerm from command line
+## Run electerm from command line（从命令行运行electerm）
 
 - Mac: `/Applications/electerm.app/Contents/MacOS/electerm`
 - Linux: `electerm`
 - Windows: `path\to\electerm.exe`
 
-## Clear electerm data
+## Clear electerm data（清除electerm数据）
 
 - Mac: `rm -rf ~/Library/Application\ Support/electerm*`
 - Linux: `rm -rf ~/.config/electerm`
