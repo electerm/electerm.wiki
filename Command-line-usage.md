@@ -31,5 +31,6 @@ Options:
   -pw, --password <password>       specify ssh server password
   -se, --set-env <setEnv>          specify envs
   -so, --sftp-only <sftpOnly>      only show sftp panel
+  -d, --init-folder <initFolder>   init folder got init terminal
   -h, --help                       display help for command
 ```
