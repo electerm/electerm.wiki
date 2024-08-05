@@ -19,11 +19,11 @@ electerm -bo "/home/root/works.csv"
 
 ### other connection types
 
-- telnet: electerm -type "telnet" -opts '{"host":"192.168.1.1","port":21","username":"root","password":"123456"}'
-- rdp: electerm -type "rdp" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
-- vnc: electerm -type "vnc" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
-- serial: electerm -type "serial" -opts '{"port":"COM1","baudRate":115200,"dataBits":8,"stopBits":1,"parity":"none"}'
-- local: electerm -type "local" -opts '{"title": "local terminal"}'
+- telnet: electerm -tp "telnet" -opts '{"host":"192.168.1.1","port":21","username":"root","password":"123456"}'
+- rdp: electerm -tp "rdp" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
+- vnc: electerm -tp "vnc" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
+- serial: electerm -tp "serial" -opts '{"port":"COM1","baudRate":115200,"dataBits":8,"stopBits":1,"parity":"none"}'
+- local: electerm -tp "local" -opts '{"title": "local terminal"}'
 
 Options:
   -V, --version                    output the version number
