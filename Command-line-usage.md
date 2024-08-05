@@ -18,6 +18,7 @@ electerm -sp 30976
 electerm -bo "/home/root/works.csv"
 
 ### other connection types
+
 - telnet: electerm -type "telnet" -opts '{"host":"192.168.1.1","port":21","username":"root","password":"123456"}'
 - rdp: electerm -type "rdp" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
 - vnc: electerm -type "vnc" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
