@@ -10,6 +10,14 @@
 - Linux: `rm -rf ~/.config/electerm`
 - Windows: delete `C:\Users\your-user-name\AppData\Roaming\electerm`
 
+
+## electerm data folder（electerm数据文件夹）
+
+- Mac: `rm -rf ~/Library/Application\ Support/electerm/users/default_user`
+- Linux: `rm -rf ~/.config/electerm/users/default_user`
+- Windows: delete `C:\Users\your-user-name\AppData\Roaming\electerm\users\default_user`
+
+
 ## Dev in Ubuntu
 By [damosse31](https://github.com/electerm/electerm/commits?author=damosse31)
 
