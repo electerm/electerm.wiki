@@ -1,6 +1,6 @@
 # AI Configuration Guide
 
-ElecTerm supports integration with various AI models through an OpenAI-compatible API. This guide will help you understand and set up the AI configuration.
+ElecTerm supports integration with various AI models through an OpenAI-compatible API. This guide will help you understand and set up the AI configuration. Please [create a issue](https://github.com/electerm/electerm/issues/new/choose) if you have other AI API need to be suppoorted.
 
 ## Configuration Options
 
