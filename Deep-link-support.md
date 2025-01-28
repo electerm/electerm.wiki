@@ -1,4 +1,4 @@
-Only in Window and Mac OS x64
+**Only in Window and Mac OS x64**
 
 Support open url start with `electerm://`
 
