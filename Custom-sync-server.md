@@ -21,3 +21,4 @@ Check example sync server apps:
 - [electerm-sync-server-cpp](https://github.com/electerm/electerm-sync-server-cpp)
 - [electerm-sync-server-java](https://github.com/electerm/electerm-sync-server-java)
 - [electerm-sync-server-kotlin](https://github.com/electerm/electerm-sync-server-kotlin)
+- [electerm-sync-server-deno](https://github.com/electerm/electerm-sync-server-deno)
