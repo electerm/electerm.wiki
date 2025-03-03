@@ -11,6 +11,10 @@ This is the base URL for the AI provider's API. Different providers have differe
 - OpenAI: `https://api.openai.com/v1`
 - DeepSeek: `https://api.deepseek.com/v1`
 
+### API Path
+
+This is the path of the AI provider's API, default is ` /chat/completions`
+
 For other providers, please refer to their documentation for the correct API URL.
 
 ### Model
@@ -68,6 +72,10 @@ ElecTerm 支持通过兼容 OpenAI 的 API 集成各种 AI 模型。本指南将
 - DeepSeek: `https://api.deepseek.com/v1`
 
 对于其他提供商，请参考他们的文档以获取正确的 API URL。
+
+### API 路径
+
+API链接的路径部分, 默认是` /chat/completions`
 
 ### 模型
 
