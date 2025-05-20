@@ -2,6 +2,9 @@
 
 ElecTerm supports integration with various AI models through an OpenAI-compatible API. This guide will help you understand and set up the AI configuration. Please [create a issue](https://github.com/electerm/electerm/issues/new/choose) if you have other AI API need to be suppoorted.
 
+![Image](https://github.com/user-attachments/assets/5571ddfe-0613-4441-9702-9a0d80bfe7e5)
+![Image](https://github.com/user-attachments/assets/eb5c07e6-bb6f-44bf-9aa6-9ab02be2add6)
+
 ## Configuration Options
 
 ### API URL
