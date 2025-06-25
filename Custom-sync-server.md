@@ -12,7 +12,7 @@ In electerm sync panel, other than use github or gitee secret gist, could use a 
 - method: GET, should return stored electerm sync data as json, get user id from jwtData.id
 - method: POST, should return "ok", only when successfully get user id from jwtData.id
 
-Check example sync server apps:
+Check example sync service code:
 
 - [electerm-sync-server-vercel](https://github.com/electerm/electerm-sync-server-vercel)(recommanded): sync with free [vercel](https://vercel.com) app and [cloud mongodb service](https://cloud.mongodb.com)
 - [electerm-sync-server-python](https://github.com/electerm/electerm-sync-server-python)
