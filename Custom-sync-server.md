@@ -23,3 +23,4 @@ Check example sync service code:
 - [electerm-sync-server-kotlin](https://github.com/electerm/electerm-sync-server-kotlin)
 - [electerm-sync-server-deno](https://github.com/electerm/electerm-sync-server-deno)
 - [electerm-sync-server-go](https://github.com/electerm/electerm-sync-server-go)
+- [electerm-sync-server-cloudflare](https://github.com/electerm/electerm-sync-server-cloudflare)
