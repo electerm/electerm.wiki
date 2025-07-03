@@ -30,7 +30,6 @@ electerm -bo "/home/root/works.csv"
 Options:
   -V, --version                    output the version number
   -t, --title [Tab Name]           Specify the title of the new tab
-  -nw, --new-window                Open this connection using standalone window
   -l, --user <user>                specify a login name
   -P, --port <port>                specify ssh port
   -bo, --batch-op <batchOpFile>    load and run batch operation from csv file
