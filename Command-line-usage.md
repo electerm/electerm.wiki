@@ -26,6 +26,7 @@ electerm -bo "/home/root/works.csv"
 - vnc: electerm -tp "vnc" -opts '{"host":"192.168.1.1","port":3389","username":"root","password":"123456"}'
 - serial: electerm -tp "serial" -opts '{"port":"COM1","baudRate":115200,"dataBits":8,"stopBits":1,"parity":"none"}'
 - local: electerm -tp "local" -opts '{"title": "local terminal"}'
+- ssh: electerm -tp "ssh" -opts '{"title": "some ssh","host": "192.168.1.5","username": "xxx","password": "yyyy","runScripts": [{"script": "cd xxx", "delay": 100}]}'
 
 Options:
   -V, --version                    output the version number
