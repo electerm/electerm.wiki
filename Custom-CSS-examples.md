@@ -1,6 +1,6 @@
 # Custom CSS examples(自定义CSS样例)
 
-To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是覆盖模式。)
+To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是封面模式。)
 
 ```css
 #container .session-batch-active .xterm-screen::before{background-size: 100% 100% !important;}
