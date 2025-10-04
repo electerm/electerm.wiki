@@ -1,3 +1,6 @@
+## Command line usage
+
+```sh
 Usage: electerm [options] sshServer
 
 
@@ -39,3 +42,70 @@ Options:
   -so, --sftp-only <sftpOnly>      only show sftp panel
   -d, --init-folder <initFolder>   init folder got init terminal
   -h, --help                       display help for command
+```
+
+
+## Electerm Environment Variables
+
+### Proxy Settings
+
+Electerm supports the following proxy-related environment variables:
+
+### ELECTRON_NO_PROXY_SERVER
+
+When set, this variable tells Electerm not to use a proxy server and to connect directly to the network.
+
+Example:
+```bash
+ELECTRON_NO_PROXY_SERVER=1 npm start
+```
+
+### ELECTRON_PROXY_BYPASS_LIST
+
+A comma-separated list of hostnames that should bypass the proxy server.
+
+Example:
+```bash
+ELECTRON_PROXY_BYPASS_LIST="localhost,127.0.0.1" electerm
+```
+
+### ELECTRON_PROXY_PAC_URL
+
+The URL of a Proxy Auto-Configuration (PAC) file.
+
+Example:
+```bash
+ELECTRON_PROXY_PAC_URL="http://example.com/proxy.pac" electerm
+```
+
+### ELECTRON_PROXY_SERVER
+
+The URL of the proxy server to use.
+
+Example:
+```bash
+ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" electerm
+```
+
+## Database Path
+
+### DB_PATH
+
+This variable allows you to specify a custom path for the Electerm database.
+
+Example:
+```bash
+DB_PATH="/path/to/custom/database" electerm
+```
+
+By default, if DB_PATH is not set, Electerm will use its default database location.
+
+## Using Multiple Environment Variables
+
+You can use multiple environment variables together:
+
+```bash
+ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DB_PATH="/path/to/custom/database" electerm
+```
+
+This command starts Electerm with a custom proxy server and a custom database path.
