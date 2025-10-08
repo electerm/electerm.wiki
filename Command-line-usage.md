@@ -89,13 +89,13 @@ ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" electerm
 
 ## Database Path
 
-### DB_PATH
+### DATA_PATH
 
-This variable allows you to specify a custom path for the Electerm database.
+This variable allows you to specify a custom path for the Electerm data.
 
 Example:
 ```bash
-DB_PATH="/path/to/custom/database" electerm
+DATA_PATH="/path/to/custom/data-folder" electerm
 ```
 
 By default, if DB_PATH is not set, Electerm will use its default database location.
