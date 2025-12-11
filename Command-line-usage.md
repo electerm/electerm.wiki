@@ -44,6 +44,42 @@ Options:
   -h, --help                       display help for command
 ```
 
+Other opts can be used:
+
+```js
+{
+  "title": "arm-dev",
+  "color": "#e99695",
+  "host": "192.168.2.21",
+  "username": "execapp",
+  "authType": "password",
+  "password": "some-pass",
+  "port": 22,
+  "runScripts": [
+    {}
+  ],
+  "encode": "utf-8",
+  "enableSsh": true,
+  "enableSftp": true,
+  "envLang": "en_US.UTF-8",
+  "term": "xterm-256color",
+  "displayRaw": false,
+  "cipher": [],
+  "serverHostKey": [],
+  "terminalBackground": {
+    "terminalBackgroundImagePath": "",
+    "terminalBackgroundFilterOpacity": 1,
+    "terminalBackgroundFilterBlur": 0,
+    "terminalBackgroundFilterBrightness": 1,
+    "terminalBackgroundFilterGrayscale": 0,
+    "terminalBackgroundFilterContrast": 1
+  },
+  "sshTunnels": [],
+  "connectionHoppings": [],
+  "proxy": "",
+  "sshTunnelResults": []
+};
+```
 
 ## Electerm Environment Variables
 
