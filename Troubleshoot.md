@@ -12,7 +12,7 @@
 
 ## Clear electerm config data（清除electerm 配置数据）
 
-- Mac: `rm -rf ~/Library/Application\\ Support/electerm/users/default_user/electerm_data.db && rm -rf ~/Library/Application\\ Support/electerm/users/default_user/electerm.data.nedb`
+- Mac: `rm -rf ~/Library/Application\ Support/electerm/users/default_user/electerm_data.db && rm -rf ~/Library/Application\ Support/electerm/users/default_user/electerm.data.nedb`
 - Linux: `rm -rf ~/.config/electerm/users/default_user/electerm_data.db && rm -rf ~/.config/electerm/users/default_user/electerm.data.nedb`
 - Windows: delete `C:\Users\your-user-name\AppData\Roaming\electerm\users\default_user\electerm_data.db` && delete `C:\Users\your-user-name\AppData\Roaming\electerm\users\default_user\electerm.data.nedb`
 
