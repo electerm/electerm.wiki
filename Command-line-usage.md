@@ -1,4 +1,10 @@
-[中文](#chinese-translation)
+# Command line usage / 命令行使用
+
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
 
 ## Command line usage
 
@@ -148,7 +154,7 @@ ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DB_PATH="/path/to/custom/d
 
 This command starts Electerm with a custom proxy server and a custom database path.
 
-## Chinese Translation
+## 中文
 
 ## 命令行使用
 

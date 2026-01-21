@@ -1,6 +1,6 @@
 # MCP Widget Usage Guide
 
-[English](#english) | [中文](#chinese)
+[English](#english) | [中文](#中文)
 
 ## English
 
@@ -632,7 +632,7 @@ The widget includes comprehensive tests that verify:
 
 Run tests with: `npm run test2` (includes MCP widget tests)
 
-## Chinese
+## 中文
 
 ### 概述
 

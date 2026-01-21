@@ -1,4 +1,14 @@
+# RDP Limitation
+
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
+
 Need disable ***Network Level Verification***, it may mean that only host within local network can be accessed
+
+## 中文
 
 需要关闭***网络级别身份验证***, 可能意味着仅能访问局域网内主机
 

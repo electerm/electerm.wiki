@@ -1,6 +1,10 @@
-[English](#ssh-agent) | [中文](#ssh-agent-中文)
+# SSH Agent / SSH Agent (中文)
 
-# SSH Agent
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
 
 ## What is SSH Agent
 SSH Agent is a helper program that keeps track of user's identity keys and their passphrases. It allows the user to use the keys without having to re-enter passphrases every time they connect to a server.
@@ -18,7 +22,7 @@ You can customize the SSH Agent behavior when creating or editing an SSH bookmar
 
 ---
 
-# SSH Agent (中文)
+## 中文
 
 ## 什么是 SSH Agent
 SSH Agent 是一个用于管理用户身份密钥及其密码短语的辅助程序。它允许用户在使用密钥时无需每次连接服务器都重新输入密码短语。

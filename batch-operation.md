@@ -1,4 +1,14 @@
+# Batch Operation
+
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
+
 Click batch operation button on left sidebar, would open batch operation panel, user can input formmated batch operations, and execute, electerm would run the operations one by one, could set command to run, file/folder to upload/download in one operation. User can load operations from csv file.
+
+## 中文
 
 在左侧的侧边栏上单击“批量操作”按钮，即可打开批量操作面板。用户可以输入格式化的批量操作，并执行。Electerm会逐一运行操作，可以设置要运行的命令，要上传/下载的文件/文件夹。用户可以从CSV文件中加载批量操作。
 

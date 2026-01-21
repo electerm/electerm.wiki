@@ -1,5 +1,11 @@
 # Custom CSS examples(自定义CSS样例)
 
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
+
 To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是封面模式。)
 
 ```css

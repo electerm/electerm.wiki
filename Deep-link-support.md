@@ -1,6 +1,10 @@
 # Deep Link Support for Electerm
 
-[中文版本](#deep-link-support-for-electerm-cn)
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
 
 Electerm now supports deep li### From JavaScript
 
@@ -540,6 +544,8 @@ ssh://user@server.com
 1. 使用 SSH 密钥而不是密码
 2. 不要在可能被记录或共享的 URL 中嵌入凭据
 3. 仅对非敏感信息（如标题）使用查询参数
+
+## 中文
 
 ## 故障排除
 

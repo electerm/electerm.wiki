@@ -1,7 +1,6 @@
 # Gitee Data Sync Warning
 
-- [English](#english)
-- [中文](#中文)
+**Language / 语言:** [English](#english) | [中文](#中文)
 
 ## English
 

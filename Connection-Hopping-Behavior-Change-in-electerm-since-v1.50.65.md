@@ -2,7 +2,11 @@
 
 # Connection Hopping Behavior Change since v1.50.65 (v1.50.65版本后连接跳转行为变化)
 
-----
+**Language / 语言:** [English](#english) | [中文](#中文)
+
+---
+
+## English
 
 Starting from version **v1.50.65**, the behavior of connection hopping in electerm has changed. Previously, when you connected to a bookmarked session, electerm would first connect to the host of the bookmark and then sequentially connect to each connection hopping host. In the new version, electerm now connects to each connection hopping host one by one and finally connects to the host of the bookmark.
 
@@ -28,7 +32,7 @@ Suppose you have a bookmarked session with the following connection hopping sequ
 2. Connect to **Host C** (through Host B)
 3. Connect to **Host A** (through Host C and Host B)
 
-----
+## 中文
 
 从 **v1.50.65** 版本开始，electerm 的连接跳转行为发生了变化。之前，当您连接到一个书签会话时，electerm 会首先连接到书签的主机，然后依次连接每个连接跳转的主机。在新版本中，electerm 现在会依次连接每个连接跳转的主机，最后连接到书签的主机。
 
