@@ -12,7 +12,7 @@
 
 When SFTP follow SSH path is enabled, it uses shell integration with OSC 633 sequences to track the current working directory. This can cause problems in some situations.
 
-This feature only supports bash/zsh/sh/ash and similar shells, or unknown terminals where sh injection commands work. Fish terminal is not supported yet.
+This feature only supports bash/zsh/sh/ash and similar shells, or unknown terminals where sh injection commands work. Fish/windows terminal is not supported yet.
 
 For more details, see the implementation in [src/client/components/terminal/shell.js](https://github.com/electerm/electerm/blob/master/src/client/components/terminal/shell.js).
 
@@ -24,6 +24,6 @@ For more details, see the implementation in [src/client/components/terminal/shel
 
 当启用 SFTP 跟随 SSH 路径时，它使用 OSC 633 序列的 shell 集成来跟踪当前工作目录，这可能会导致一些问题，某些情况下终端无法正常工作。
 
-此功能仅支持 bash/zsh/sh/ash 等 shell，或 sh 注入命令有效的未知终端。Fish 终端暂不支持。
+此功能仅支持 bash/zsh/sh/ash 等 shell，或 sh 注入命令有效的未知终端。Fish/windows 终端暂不支持。
 
 更多详情，请参见 [src/client/components/terminal/shell.js](https://github.com/electerm/electerm/blob/master/src/client/components/terminal/shell.js) 中的实现。
