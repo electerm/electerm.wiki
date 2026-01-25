@@ -8,9 +8,13 @@
 
 ![Screen Shot 2024-08-09 at 16 55 34](https://github.com/user-attachments/assets/99ab80bb-7106-41f7-b59e-884a435ddb0b)
 
-**sftp follow ssh path function is a experimental feature, which has some known issues, please turn it off when anything wrong happens**
+**The SFTP follow SSH path function is an experimental feature, which has some known issues. Please turn it off if anything goes wrong.**
 
-When sftp follow ssh path enabled, would send hidden command in terminal `echo "=__+__$PWD"` after every enter key, to get current path, so would cause some problem, like input password or other situation not working right
+When SFTP follow SSH path is enabled, it uses shell integration with OSC 633 sequences to track the current working directory. This can cause problems in some situations.
+
+This feature only supports bash/zsh/sh/ash and similar shells, or unknown terminals where sh injection commands work. Fish terminal is not supported yet.
+
+For more details, see the implementation in [src/client/components/terminal/shell.js](https://github.com/electerm/electerm/blob/master/src/client/components/terminal/shell.js).
 
 ## 中文
 
@@ -18,4 +22,8 @@ When sftp follow ssh path enabled, would send hidden command in terminal `echo "
 
 **SFTP跟随SSH路径是一个试验性质的功能，存在很多固有缺陷，如果使用中发现任何问题，切换为关闭状态即可**
 
-当启用 SFTP 跟随 SSH 路径时，每次在终端按下回车键后会发送隐藏命令 `echo "=__+__$PWD"` 来获取当前路径，这可能会导致一些问题，例如输入密码或其他情况无法正常工作。
+当启用 SFTP 跟随 SSH 路径时，它使用 OSC 633 序列的 shell 集成来跟踪当前工作目录，这可能会导致一些问题，某些情况下终端无法正常工作。
+
+此功能仅支持 bash/zsh/sh/ash 等 shell，或 sh 注入命令有效的未知终端。Fish 终端暂不支持。
+
+更多详情，请参见 [src/client/components/terminal/shell.js](https://github.com/electerm/electerm/blob/master/src/client/components/terminal/shell.js) 中的实现。
