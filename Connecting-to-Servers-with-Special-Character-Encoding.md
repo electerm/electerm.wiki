@@ -21,6 +21,8 @@ When creating a new SSH bookmark in Electerm:
 2. In the **Encode** field, select or enter `gbk`
 3. In the **ENV:LANG** section, set Value: `zh_CN.GBK` (or appropriate GBK locale for your system)
 
+<img width="589" height="201" alt="Image" src="https://github.com/user-attachments/assets/d1c7fe92-1bff-42c0-bcba-8bf7a6e6105d" />
+
 ### Step 2: Connect to the Server
 
 Once the bookmark is configured with the correct encoding settings:
@@ -79,6 +81,9 @@ GBK（国标扩展）是一种主要用于简体中文字符的字符编码标�
 1. 打开书签创建对话框
 2. 在 **编码** 字段中，选择或输入 `gbk`
 3. 在 **ENV:LANG** 部分，设置值：`zh_CN.GBK`（或适合您系统的适当 GBK 区域设置）
+
+
+<img width="589" height="201" alt="Image" src="https://github.com/user-attachments/assets/d1c7fe92-1bff-42c0-bcba-8bf7a6e6105d" />
 
 ### 步骤 2：连接到服务器
 
