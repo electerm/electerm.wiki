@@ -2,7 +2,7 @@
 
 > **⚠️  IMPORTANT SECURITY NOTICE**  
 > The AI feature sends the user‑provided description to a third‑party AI API (OpenAI, Claude, etc.).  
-> *Never* include real passwords, private keys, or any other sensitive credential in the description.  
+> *Never* include real passwords, private keys, or any other sensitive credential in the description unless you are using a secure environment like local LLMs.  
 > The data travels over the internet and could be logged by the AI provider.
 
 ## How to use
@@ -10,36 +10,64 @@
 1. Click **“Create Bookmark by AI”** on the *New Bookmark* screen.  
 2. In the textarea, type a natural‑language description, e.g.:
 
-   ```text
-   SSH to 192.168.0.10 as admin, enable X11, forward remote port 5900 to local 5900,
-   start in /home/admin, use the ssh‑agent, and add a tunnel 127.0.0.1:8080 → remote 10.0.0.5:80.
-   ```
+   # AI‑Generated Bookmark Guide / AI 生成书签指南
 
-3. Press **Generate**.  
-4. A modal appears with the **pretty‑printed JSON**.  
-   * You can edit the JSON directly (syntax‑highlighted editor).  
-   * Use the **Copy** button to paste it elsewhere.  
-   * Use the **Download** button to save a `*.json` file.  
-5. Click **Confirm**.  
+   Links: [English](#english) · [中文](#中文)
 
-   * If the AI returned **one** bookmark, it will be saved immediately.  
-   * If the AI returned **multiple** bookmarks, all of them will be created in batch (no extra dialogs).
 
-## Validation & Corrections
+   ## English
 
-- The AI may generate fields that are typos or unsupported values.  
-- **Always review the generated JSON** before confirming.  
-- You can fix any mistake in the editor (e.g., change a port number, remove a stray comma).  
+   > **⚠️  IMPORTANT SECURITY NOTICE**  
+   > The AI feature sends the user‑provided description to a third‑party AI API (OpenAI, Claude, etc.).  
+   > *Never* include real passwords, private keys, passphrases, API keys, or any other sensitive credential in the description unless you are using a secure environment such as a local LLM.  
+   > The data travels over the internet and could be logged by the AI provider.
 
-## Frequently asked questions
+   ### How to use
 
-| Question | Answer |
-|----------|--------|
-| *Can I generate a password with the AI?* | No. Never include passwords. Use the password field after the bookmark is created. |
-| *What if the AI returns invalid JSON?* | The editor will show the raw text; you can manually correct it before confirming. |
-| *Can I generate SSH *connection hopping* rules?* | Yes – the schema now supports `connectionHoppings`. Include phrases like “jump through `gateway.example.com` then to `target.example.com`”. |
-| *Is there a limit on the number of bookmarks I can generate?* | The UI will batch‑create any number, but extremely large arrays may hit API limits or UI performance constraints. |
+   1. Click **“Create Bookmark by AI”** on the *New Bookmark* screen.  
+   2. In the textarea, type a natural‑language description, for example:
 
----  
+      ```text
+      SSH to 192.168.0.10 as admin, enable X11, forward remote port 5900 to local 5900,
+      start in /home/admin, use the ssh‑agent, and add a tunnel 127.0.0.1:8080 → remote 10.0.0.5:80.
+      ```
 
-**Remember:** The AI is a convenience tool, not a replacement for careful configuration. Double‑check everything before you start a session.
+   3. Press **Generate**.  
+   4. A modal appears with the **pretty‑printed JSON**.
+      - You can edit the JSON directly in the editor.
+      - Use **Copy** to copy the JSON to clipboard.
+      - Use **Download** to save a JSON file (single or multiple bookmarks).
+   5. Click **Confirm** to create bookmarks.
+
+      - If the AI returned multiple bookmarks (an array), they will be created in batch.
+
+
+   ## 中文
+
+   > **⚠️  重要安全提示**  
+   > AI 功能会把您输入的描述发送到第三方 AI 接口（例如 OpenAI、Claude 等）。
+   > 请**不要**在描述中包含真实密码、私钥、口令短语、API 密钥或其他敏感凭证，除非您在本地可控的 LLM 环境中运行。
+   > 这些数据会通过互联网传输，可能会被 AI 提供方记录或存储。
+
+   ### 使用方法
+
+   1. 在“新建书签”界面点击“通过 AI 创建书签”。
+   2. 在文本区域输入自然语言描述，例如：
+
+      ```text
+      SSH 连接到 192.168.0.10，用户名 admin，启用 X11，
+      将远程 5900 端口转发到本地 5900，起始目录 /home/admin，使用 ssh‑agent，添加隧道 127.0.0.1:8080 → 10.0.0.5:80。
+      ```
+
+   3. 点击“生成”。
+   4. 弹窗会显示格式化后的 JSON：
+      - 可以直接在编辑器中修改 JSON 内容。
+      - 使用“复制”按钮将 JSON 复制到剪贴板。
+      - 使用“下载”按钮将 JSON 保存为文件（单个或多个书签）。
+   5. 点击“确认”以创建书签。
+
+      - 如果 AI 返回的是多个书签（数组），将会批量创建。
+
+   ---
+
+   更新时间：2026-02-20
