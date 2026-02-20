@@ -1,14 +1,3 @@
-# AI‑Generated Bookmark Guide
-
-> **⚠️  IMPORTANT SECURITY NOTICE**  
-> The AI feature sends the user‑provided description to a third‑party AI API (OpenAI, Claude, etc.).  
-> *Never* include real passwords, private keys, or any other sensitive credential in the description unless you are using a secure environment like local LLMs.  
-> The data travels over the internet and could be logged by the AI provider.
-
-## How to use
-
-1. Click **“Create Bookmark by AI”** on the *New Bookmark* screen.  
-2. In the textarea, type a natural‑language description, e.g.:
 
    # AI‑Generated Bookmark Guide / AI 生成书签指南
 
@@ -67,7 +56,3 @@
    5. 点击“确认”以创建书签。
 
       - 如果 AI 返回的是多个书签（数组），将会批量创建。
-
-   ---
-
-   更新时间：2026-02-20
