@@ -25,6 +25,9 @@ Here are some test links you can click to verify deep link functionality:
 - [Test RDP](rdp://administrator@windows-server.local:3389)
 - [Test VNC](vnc://192.168.1.50:5900)
 - [Test Serial](serial://COM1)
+- [Test SPICE](spice://192.168.1.60:5900)
+- [Test Electerm (SSH)](electerm://user@example.com:22?type=ssh&title=Test%20SSH)
+- [Test Electerm (SPICE)](electerm://192.168.1.60:5900?type=spice&title=Test%20SPICE)
 
 ## Creating Desktop Shortcuts
 
@@ -39,6 +42,8 @@ Before using deep links, you need to register the deeplink in the settings.
 - `rdp://` - Remote Desktop Protocol connections
 - `vnc://` - VNC connections
 - `serial://` - Serial port connections
+- `spice://` - SPICE (Simple Protocol for Independent Computing Environments) connections
+- `electerm://` - Electerm custom protocol (can specify connection type via `type` parameter)
 
 ## URL Format
 
@@ -68,6 +73,13 @@ rdp://administrator@windows-server.local:3389
 
 # VNC connection
 vnc://192.168.1.50:5900
+
+# SPICE connection
+spice://192.168.1.60:5900
+
+# Electerm custom protocol
+electerm://user@server.com:22?type=ssh&title=My%20Server
+electerm://192.168.1.100:5900?type=spice
 ```
 
 ### Serial Port
@@ -89,6 +101,32 @@ serial://COM3?baudRate=9600&dataBits=8&stopBits=1&parity=none
 serial:///dev/ttyUSB0?baudRate=115200
 ```
 
+### Electerm Custom Protocol
+
+The `electerm://` protocol is a special protocol that allows you to specify the connection type via the `type` parameter.
+
+```
+electerm://[username[:password]@]host[:port]?type=PROTOCOL&key=value
+```
+
+**Examples:**
+
+```bash
+# SSH connection via electerm protocol
+electerm://user@server.com:22?type=ssh&title=My%20Server
+
+# SPICE connection via electerm protocol
+electerm://192.168.1.60:5900?type=spice&title=My%20SPICE
+
+# VNC connection via electerm protocol
+electerm://192.168.1.50:5900?type=vnc
+
+# Telnet connection via electerm protocol
+electerm://192.168.2.31:34554?type=telnet
+```
+
+The `type` parameter defaults to `ssh` if not specified.
+
 ## Query Parameters
 
 You can add additional parameters to customize connections:
@@ -99,6 +137,7 @@ You can add additional parameters to customize connections:
 | `name` | Alias for title | `?name=Database` |
 | `privateKey` | Path to SSH private key | `?privateKey=/path/to/key` |
 | `key` | Alias for privateKey | `?key=~/.ssh/id_rsa` |
+| `type` | Connection type for `electerm://` protocol | `?type=spice` |
 
 ## Usage Examples
 
@@ -310,6 +349,8 @@ Electerm 现在支持深度链接（协议 URL），允许从浏览器、其他�
 - `rdp://` - 远程桌面协议连接
 - `vnc://` - VNC 连接
 - `serial://` - 串口连接
+- `spice://` - SPICE（独立计算环境简单协议）连接
+- `electerm://` - Electerm 自定义协议（可通过 `type` 参数指定连接类型）
 
 ## URL 格式
 
@@ -339,6 +380,13 @@ rdp://administrator@windows-server.local:3389
 
 # VNC 连接
 vnc://192.168.1.50:5900
+
+# SPICE 连接
+spice://192.168.1.60:5900
+
+# Electerm 自定义协议
+electerm://user@server.com:22?type=ssh&title=My%20Server
+electerm://192.168.1.100:5900?type=spice
 ```
 
 ### 串口
@@ -360,6 +408,32 @@ serial://COM3?baudRate=9600&dataBits=8&stopBits=1&parity=none
 serial:///dev/ttyUSB0?baudRate=115200
 ```
 
+### Electerm 自定义协议
+
+`electerm://` 协议是一个特殊协议，允许您通过 `type` 参数指定连接类型。
+
+```
+electerm://[username[:password]@]host[:port]?type=PROTOCOL&key=value
+```
+
+**例子：**
+
+```bash
+# 通过 electerm 协议建立 SSH 连接
+electerm://user@server.com:22?type=ssh&title=My%20Server
+
+# 通过 electerm 协议建立 SPICE 连接
+electerm://192.168.1.60:5900?type=spice&title=My%20SPICE
+
+# 通过 electerm 协议建立 VNC 连接
+electerm://192.168.1.50:5900?type=vnc
+
+# 通过 electerm 协议建立 Telnet 连接
+electerm://192.168.2.31:34554?type=telnet
+```
+
+如果未指定 `type` 参数，默认为 `ssh`。
+
 ## 查询参数
 
 您可以添加额外参数来自定义连接：
@@ -370,6 +444,7 @@ serial:///dev/ttyUSB0?baudRate=115200
 | `name` | title 的别名 | `?name=Database` |
 | `privateKey` | SSH 私钥路径 | `?privateKey=/path/to/key` |
 | `key` | privateKey 的别名 | `?key=~/.ssh/id_rsa` |
+| `type` | `electerm://` 协议的连接类型 | `?type=spice` |
 
 ## 使用例子
 
@@ -410,7 +485,7 @@ window.location.href = 'ssh://user@server.com?title=My%20Server'
 window.open('telnet://192.168.1.100:23', '_blank')
 ```
 
-## 测试链接
+## 测试鏈接
 
 以下是一些您可以点击的测试链接，以验证深度链接功能：
 
@@ -419,6 +494,9 @@ window.open('telnet://192.168.1.100:23', '_blank')
 - [测试 RDP](rdp://administrator@windows-server.local:3389)
 - [测试 VNC](vnc://192.168.1.50:5900)
 - [测试串口](serial://COM1)
+- [测试 SPICE](spice://192.168.1.60:5900)
+- [测试 Electerm (SSH)](electerm://user@example.com:22?type=ssh&title=Test%20SSH)
+- [测试 Electerm (SPICE)](electerm://192.168.1.60:5900?type=spice&title=Test%20SPICE)
 
 ### 创建桌面快捷方式
 
