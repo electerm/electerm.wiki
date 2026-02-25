@@ -6,6 +6,8 @@
 
 ### Overview
 
+> **⚠️ Development Notice**: The MCP widget is currently under active development. APIs and interfaces may change without notice. Please check for updates regularly.
+
 The MCP (Model Context Protocol) widget is a built-in Electerm widget that exposes Electerm's APIs via the Model Context Protocol. This allows AI assistants and external tools to interact with Electerm programmatically, enabling automation of terminal operations, bookmark management, and other features.
 
 ### Features
@@ -85,29 +87,29 @@ The MCP widget consists of several key components:
 ### Available Tools
 
 #### Terminal Management (Always Enabled)
-- `list_tabs`: List all open terminal tabs
+- `list_electerm_tabs`: List all open terminal tabs
   ```json
   {
-    "name": "list_tabs",
-    "description": "List all open terminal tabs",
+    "name": "list_electerm_tabs",
+    "description": "List all open electerm terminal tabs",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `get_active_tab`: Get the currently active tab
+- `get_electerm_active_tab`: Get the currently active tab
   ```json
   {
-    "name": "get_active_tab",
-    "description": "Get the currently active tab",
+    "name": "get_electerm_active_tab",
+    "description": "Get the currently active electerm tab",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `switch_tab`: Switch to a specific tab
+- `switch_electerm_tab`: Switch to a specific tab
   ```json
   {
-    "name": "switch_tab",
-    "description": "Switch to a specific tab",
+    "name": "switch_electerm_tab",
+    "description": "Switch to a specific electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -118,11 +120,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `close_tab`: Close a specific tab
+- `close_electerm_tab`: Close a specific tab
   ```json
   {
-    "name": "close_tab",
-    "description": "Close a specific tab",
+    "name": "close_electerm_tab",
+    "description": "Close a specific electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -133,11 +135,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `reload_tab`: Reload/reconnect a tab
+- `reload_electerm_tab`: Reload/reconnect a tab
   ```json
   {
-    "name": "reload_tab",
-    "description": "Reload/reconnect a tab",
+    "name": "reload_electerm_tab",
+    "description": "Reload/reconnect an electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -147,11 +149,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `duplicate_tab`: Duplicate a tab
+- `duplicate_electerm_tab`: Duplicate a tab
   ```json
   {
-    "name": "duplicate_tab",
-    "description": "Duplicate a tab",
+    "name": "duplicate_electerm_tab",
+    "description": "Duplicate an electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -162,20 +164,20 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `open_local_terminal`: Open a new local terminal tab
+- `open_electerm_local_terminal`: Open a new local terminal tab
   ```json
   {
-    "name": "open_local_terminal",
-    "description": "Open a new local terminal tab",
+    "name": "open_electerm_local_terminal",
+    "description": "Open a new electerm local terminal tab",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `send_terminal_command`: Send a command to the active terminal
+- `send_electerm_terminal_command`: Send a command to the active terminal
   ```json
   {
-    "name": "send_terminal_command",
-    "description": "Send a command to the active terminal",
+    "name": "send_electerm_terminal_command",
+    "description": "Send a command to the active electerm terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -188,11 +190,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `get_terminal_selection`: Get current text selection in terminal
+- `get_electerm_terminal_selection`: Get current text selection in terminal
   ```json
   {
-    "name": "get_terminal_selection",
-    "description": "Get the current text selection in terminal",
+    "name": "get_electerm_terminal_selection",
+    "description": "Get the current text selection in electerm terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -202,11 +204,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `get_terminal_output`: Get recent terminal output
+- `get_electerm_terminal_output`: Get recent terminal output
   ```json
   {
-    "name": "get_terminal_output",
-    "description": "Get recent terminal output/buffer content",
+    "name": "get_electerm_terminal_output",
+    "description": "Get recent electerm terminal output/buffer content",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -218,25 +220,20 @@ The MCP widget consists of several key components:
   ```
 
 #### Bookmark Management (if enabled)
-- `list_bookmarks`: List all bookmarks
+- `list_electerm_bookmarks`: List all bookmarks
   ```json
   {
-    "name": "list_bookmarks",
-    "description": "List all SSH/terminal bookmarks",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "groupId": {"type": "string", "description": "Optional: Filter by bookmark group ID"}
-      }
-    }
+    "name": "list_electerm_bookmarks",
+    "description": "List all electerm SSH/terminal bookmarks",
+    "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `get_bookmark`: Get a specific bookmark
+- `get_electerm_bookmark`: Get a specific bookmark
   ```json
   {
-    "name": "get_bookmark",
-    "description": "Get a specific bookmark by ID",
+    "name": "get_electerm_bookmark",
+    "description": "Get a specific electerm bookmark by ID",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -247,11 +244,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `add_bookmark`: Add a new bookmark
+- `add_electerm_bookmark_ssh`: Add a new SSH bookmark
   ```json
   {
-    "name": "add_bookmark",
-    "description": "Add a new SSH/terminal bookmark",
+    "name": "add_electerm_bookmark_ssh",
+    "description": "Add a new SSH bookmark to electerm",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -259,19 +256,67 @@ The MCP widget consists of several key components:
         "host": {"type": "string", "description": "SSH host address"},
         "port": {"type": "number", "description": "SSH port (default 22)"},
         "username": {"type": "string", "description": "SSH username"},
-        "password": {"type": "string", "description": "SSH password (optional)"},
-        "type": {"type": "string", "enum": ["ssh", "local", "serial", "telnet"], "description": "Connection type"}
+        "password": {"type": "string", "description": "SSH password (optional)"}
+      },
+      "required": ["title", "host", "username"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_telnet`: Add a new Telnet bookmark
+  ```json
+  {
+    "name": "add_electerm_bookmark_telnet",
+    "description": "Add a new Telnet bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"},
+        "host": {"type": "string", "description": "Telnet host address"},
+        "port": {"type": "number", "description": "Telnet port"}
+      },
+      "required": ["title", "host", "port"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_serial`: Add a new Serial bookmark
+  ```json
+  {
+    "name": "add_electerm_bookmark_serial",
+    "description": "Add a new Serial bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"},
+        "port": {"type": "string", "description": "Serial port path"},
+        "baudRate": {"type": "number", "description": "Baud rate"}
+      },
+      "required": ["title", "port"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_local`: Add a new Local terminal bookmark
+  ```json
+  {
+    "name": "add_electerm_bookmark_local",
+    "description": "Add a new Local terminal bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"}
       },
       "required": ["title"]
     }
   }
   ```
 
-- `edit_bookmark`: Edit an existing bookmark
+- `edit_electerm_bookmark`: Edit an existing bookmark
   ```json
   {
-    "name": "edit_bookmark",
-    "description": "Edit an existing bookmark",
+    "name": "edit_electerm_bookmark",
+    "description": "Edit an existing electerm bookmark",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -283,11 +328,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `delete_bookmark`: Delete a bookmark
+- `delete_electerm_bookmark`: Delete a bookmark
   ```json
   {
-    "name": "delete_bookmark",
-    "description": "Delete a bookmark",
+    "name": "delete_electerm_bookmark",
+    "description": "Delete an electerm bookmark",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -298,11 +343,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `open_bookmark`: Open a bookmark in a new tab
+- `open_electerm_bookmark`: Open a bookmark in a new tab
   ```json
   {
-    "name": "open_bookmark",
-    "description": "Open a bookmark in a new tab",
+    "name": "open_electerm_bookmark",
+    "description": "Open an electerm bookmark in a new tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -314,20 +359,20 @@ The MCP widget consists of several key components:
   ```
 
 #### Bookmark Groups (if enabled)
-- `list_bookmark_groups`: List bookmark groups
+- `list_electerm_bookmark_groups`: List bookmark groups
   ```json
   {
-    "name": "list_bookmark_groups",
-    "description": "List all bookmark groups/folders",
+    "name": "list_electerm_bookmark_groups",
+    "description": "List all electerm bookmark groups/folders",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `add_bookmark_group`: Add a bookmark group
+- `add_electerm_bookmark_group`: Add a bookmark group
   ```json
   {
-    "name": "add_bookmark_group",
-    "description": "Add a new bookmark group",
+    "name": "add_electerm_bookmark_group",
+    "description": "Add a new electerm bookmark group",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -340,38 +385,38 @@ The MCP widget consists of several key components:
   ```
 
 #### Quick Commands (if enabled)
-- `list_quick_commands`: List quick commands
+- `list_electerm_quick_commands`: List quick commands
   ```json
   {
-    "name": "list_quick_commands",
-    "description": "List all quick commands",
+    "name": "list_electerm_quick_commands",
+    "description": "List all electerm quick commands",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `add_quick_command`: Add a quick command
+- `add_electerm_quick_command`: Add a quick command
   ```json
   {
-    "name": "add_quick_command",
-    "description": "Add a new quick command",
+    "name": "add_electerm_quick_command",
+    "description": "Add a new electerm quick command",
     "inputSchema": {
       "type": "object",
       "properties": {
         "name": {"type": "string", "description": "Quick command name"},
-        "command": {"type": "string", "description": "Command to execute"},
-        "inputOnly": {"type": "boolean", "description": "Input only mode (no enter)"},
+        "command": {"type": "string", "description": "Single command to execute"},
+        "commands": {"type": "array", "items": {"type": "object"}, "description": "Multiple commands with delays"},
         "labels": {"type": "array", "items": {"type": "string"}, "description": "Tags/labels for the command"}
       },
-      "required": ["name", "command"]
+      "required": ["name"]
     }
   }
   ```
 
-- `run_quick_command`: Run a quick command
+- `run_electerm_quick_command`: Run a quick command
   ```json
   {
-    "name": "run_quick_command",
-    "description": "Run a quick command in the active terminal",
+    "name": "run_electerm_quick_command",
+    "description": "Run an electerm quick command in the active terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -382,11 +427,11 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `delete_quick_command`: Delete a quick command
+- `delete_electerm_quick_command`: Delete a quick command
   ```json
   {
-    "name": "delete_quick_command",
-    "description": "Delete a quick command",
+    "name": "delete_electerm_quick_command",
+    "description": "Delete an electerm quick command",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -398,11 +443,11 @@ The MCP widget consists of several key components:
   ```
 
 #### History (if enabled)
-- `list_history`: List connection history
+- `list_electerm_history`: List connection history
   ```json
   {
-    "name": "list_history",
-    "description": "List connection history",
+    "name": "list_electerm_history",
+    "description": "List electerm connection history",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -412,30 +457,30 @@ The MCP widget consists of several key components:
   }
   ```
 
-- `clear_history`: Clear connection history
+- `clear_electerm_history`: Clear connection history
   ```json
   {
-    "name": "clear_history",
-    "description": "Clear connection history",
+    "name": "clear_electerm_history",
+    "description": "Clear electerm connection history",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
 #### File Transfer (if enabled)
-- `list_transfers`: List active transfers
+- `list_electerm_transfers`: List active transfers
   ```json
   {
-    "name": "list_transfers",
-    "description": "List active file transfers",
+    "name": "list_electerm_transfers",
+    "description": "List active electerm file transfers",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `list_transfer_history`: List transfer history
+- `list_electerm_transfer_history`: List transfer history
   ```json
   {
-    "name": "list_transfer_history",
-    "description": "List file transfer history",
+    "name": "list_electerm_transfer_history",
+    "description": "List electerm file transfer history",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -446,29 +491,11 @@ The MCP widget consists of several key components:
   ```
 
 #### Settings (if enabled)
-- `get_settings`: Get application settings
+- `get_electerm_settings`: Get application settings
   ```json
   {
-    "name": "get_settings",
-    "description": "Get current application settings",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_terminal_themes`: List terminal themes
-  ```json
-  {
-    "name": "list_terminal_themes",
-    "description": "List available terminal themes",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_ui_themes`: List UI themes
-  ```json
-  {
-    "name": "list_ui_themes",
-    "description": "List available UI themes",
+    "name": "get_electerm_settings",
+    "description": "Get current electerm application settings",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
@@ -531,7 +558,7 @@ async function example() {
       id: 3,
       method: 'tools/call',
       params: {
-        name: 'open_local_terminal',
+        name: 'open_electerm_local_terminal',
         arguments: {}
       }
     }, {
@@ -548,7 +575,7 @@ async function example() {
       id: 4,
       method: 'tools/call',
       params: {
-        name: 'send_terminal_command',
+        name: 'send_electerm_terminal_command',
         arguments: { command: 'echo "Hello from MCP!"' }
       }
     }, {
@@ -565,7 +592,7 @@ async function example() {
       id: 5,
       method: 'tools/call',
       params: {
-        name: 'get_terminal_output',
+        name: 'get_electerm_terminal_output',
         arguments: { lines: 10 }
       }
     }, {
@@ -635,6 +662,8 @@ Run tests with: `npm run test2` (includes MCP widget tests)
 ## 中文
 
 ### 概述
+
+> **⚠️ 开发提醒**：MCP 组件目前正在积极开发中。API 和接口可能会在没有通知的情况下发生变化。请定期检查更新。
 
 MCP (Model Context Protocol) 组件是 Electerm 的内置组件，通过模型上下文协议暴露 Electerm 的 API。这允许 AI 助手和外部工具以编程方式与 Electerm 交互，实现终端操作、书签管理等功能的自动化。
 
@@ -715,29 +744,29 @@ MCP 组件由几个关键组件组成：
 ### 可用工具
 
 #### 终端管理（始终启用）
-- `list_tabs`：列出所有打开的终端标签页
+- `list_electerm_tabs`：列出所有打开的终端标签页
   ```json
   {
-    "name": "list_tabs",
-    "description": "List all open terminal tabs",
+    "name": "list_electerm_tabs",
+    "description": "List all open electerm terminal tabs",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `get_active_tab`：获取当前活动标签页
+- `get_electerm_active_tab`：获取当前活动标签页
   ```json
   {
-    "name": "get_active_tab",
-    "description": "Get the currently active tab",
+    "name": "get_electerm_active_tab",
+    "description": "Get the currently active electerm tab",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `switch_tab`：切换到指定标签页
+- `switch_electerm_tab`：切换到指定标签页
   ```json
   {
-    "name": "switch_tab",
-    "description": "Switch to a specific tab",
+    "name": "switch_electerm_tab",
+    "description": "Switch to a specific electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -748,11 +777,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `close_tab`：关闭指定标签页
+- `close_electerm_tab`：关闭指定标签页
   ```json
   {
-    "name": "close_tab",
-    "description": "Close a specific tab",
+    "name": "close_electerm_tab",
+    "description": "Close a specific electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -763,11 +792,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `reload_tab`：重新加载/重连标签页
+- `reload_electerm_tab`：重新加载/重连标签页
   ```json
   {
-    "name": "reload_tab",
-    "description": "Reload/reconnect a tab",
+    "name": "reload_electerm_tab",
+    "description": "Reload/reconnect an electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -777,11 +806,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `duplicate_tab`：复制标签页
+- `duplicate_electerm_tab`：复制标签页
   ```json
   {
-    "name": "duplicate_tab",
-    "description": "Duplicate a tab",
+    "name": "duplicate_electerm_tab",
+    "description": "Duplicate an electerm tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -792,20 +821,20 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `open_local_terminal`：打开新的本地终端标签页
+- `open_electerm_local_terminal`：打开新的本地终端标签页
   ```json
   {
-    "name": "open_local_terminal",
-    "description": "Open a new local terminal tab",
+    "name": "open_electerm_local_terminal",
+    "description": "Open a new electerm local terminal tab",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `send_terminal_command`：向活动终端发送命令
+- `send_electerm_terminal_command`：向活动终端发送命令
   ```json
   {
-    "name": "send_terminal_command",
-    "description": "Send a command to the active terminal",
+    "name": "send_electerm_terminal_command",
+    "description": "Send a command to the active electerm terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -818,11 +847,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `get_terminal_selection`：获取终端中的当前文本选择
+- `get_electerm_terminal_selection`：获取终端中的当前文本选择
   ```json
   {
-    "name": "get_terminal_selection",
-    "description": "Get the current text selection in terminal",
+    "name": "get_electerm_terminal_selection",
+    "description": "Get the current text selection in electerm terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -832,11 +861,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `get_terminal_output`：获取最近的终端输出
+- `get_electerm_terminal_output`：获取最近的终端输出
   ```json
   {
-    "name": "get_terminal_output",
-    "description": "Get recent terminal output/buffer content",
+    "name": "get_electerm_terminal_output",
+    "description": "Get recent electerm terminal output/buffer content",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -848,25 +877,20 @@ MCP 组件由几个关键组件组成：
   ```
 
 #### 书签管理（如果启用）
-- `list_bookmarks`：列出所有书签
+- `list_electerm_bookmarks`：列出所有书签
   ```json
   {
-    "name": "list_bookmarks",
-    "description": "List all SSH/terminal bookmarks",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "groupId": {"type": "string", "description": "Optional: Filter by bookmark group ID"}
-      }
-    }
+    "name": "list_electerm_bookmarks",
+    "description": "List all electerm SSH/terminal bookmarks",
+    "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `get_bookmark`：获取指定书签
+- `get_electerm_bookmark`：获取指定书签
   ```json
   {
-    "name": "get_bookmark",
-    "description": "Get a specific bookmark by ID",
+    "name": "get_electerm_bookmark",
+    "description": "Get a specific electerm bookmark by ID",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -877,11 +901,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `add_bookmark`：添加新书签
+- `add_electerm_bookmark_ssh`：添加 SSH 书签
   ```json
   {
-    "name": "add_bookmark",
-    "description": "Add a new SSH/terminal bookmark",
+    "name": "add_electerm_bookmark_ssh",
+    "description": "Add a new SSH bookmark to electerm",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -889,19 +913,67 @@ MCP 组件由几个关键组件组成：
         "host": {"type": "string", "description": "SSH host address"},
         "port": {"type": "number", "description": "SSH port (default 22)"},
         "username": {"type": "string", "description": "SSH username"},
-        "password": {"type": "string", "description": "SSH password (optional)"},
-        "type": {"type": "string", "enum": ["ssh", "local", "serial", "telnet"], "description": "Connection type"}
+        "password": {"type": "string", "description": "SSH password (optional)"}
+      },
+      "required": ["title", "host", "username"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_telnet`：添加 Telnet 书签
+  ```json
+  {
+    "name": "add_electerm_bookmark_telnet",
+    "description": "Add a new Telnet bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"},
+        "host": {"type": "string", "description": "Telnet host address"},
+        "port": {"type": "number", "description": "Telnet port"}
+      },
+      "required": ["title", "host", "port"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_serial`：添加 Serial 书签
+  ```json
+  {
+    "name": "add_electerm_bookmark_serial",
+    "description": "Add a new Serial bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"},
+        "port": {"type": "string", "description": "Serial port path"},
+        "baudRate": {"type": "number", "description": "Baud rate"}
+      },
+      "required": ["title", "port"]
+    }
+  }
+  ```
+
+- `add_electerm_bookmark_local`：添加本地终端书签
+  ```json
+  {
+    "name": "add_electerm_bookmark_local",
+    "description": "Add a new Local terminal bookmark to electerm",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string", "description": "Bookmark title"}
       },
       "required": ["title"]
     }
   }
   ```
 
-- `edit_bookmark`：编辑现有书签
+- `edit_electerm_bookmark`：编辑现有书签
   ```json
   {
-    "name": "edit_bookmark",
-    "description": "Edit an existing bookmark",
+    "name": "edit_electerm_bookmark",
+    "description": "Edit an existing electerm bookmark",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -913,11 +985,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `delete_bookmark`：删除书签
+- `delete_electerm_bookmark`：删除书签
   ```json
   {
-    "name": "delete_bookmark",
-    "description": "Delete a bookmark",
+    "name": "delete_electerm_bookmark",
+    "description": "Delete an electerm bookmark",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -928,11 +1000,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `open_bookmark`：在新标签页中打开书签
+- `open_electerm_bookmark`：在新标签页中打开书签
   ```json
   {
-    "name": "open_bookmark",
-    "description": "Open a bookmark in a new tab",
+    "name": "open_electerm_bookmark",
+    "description": "Open an electerm bookmark in a new tab",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -944,20 +1016,20 @@ MCP 组件由几个关键组件组成：
   ```
 
 #### 书签组（如果启用）
-- `list_bookmark_groups`：列出书签组
+- `list_electerm_bookmark_groups`：列出书签组
   ```json
   {
-    "name": "list_bookmark_groups",
-    "description": "List all bookmark groups/folders",
+    "name": "list_electerm_bookmark_groups",
+    "description": "List all electerm bookmark groups/folders",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `add_bookmark_group`：添加书签组
+- `add_electerm_bookmark_group`：添加书签组
   ```json
   {
-    "name": "add_bookmark_group",
-    "description": "Add a new bookmark group",
+    "name": "add_electerm_bookmark_group",
+    "description": "Add a new electerm bookmark group",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -970,38 +1042,38 @@ MCP 组件由几个关键组件组成：
   ```
 
 #### 快捷命令（如果启用）
-- `list_quick_commands`：列出快捷命令
+- `list_electerm_quick_commands`：列出快捷命令
   ```json
   {
-    "name": "list_quick_commands",
-    "description": "List all quick commands",
+    "name": "list_electerm_quick_commands",
+    "description": "List all electerm quick commands",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `add_quick_command`：添加快捷命令
+- `add_electerm_quick_command`：添加快捷命令
   ```json
   {
-    "name": "add_quick_command",
-    "description": "Add a new quick command",
+    "name": "add_electerm_quick_command",
+    "description": "Add a new electerm quick command",
     "inputSchema": {
       "type": "object",
       "properties": {
         "name": {"type": "string", "description": "Quick command name"},
-        "command": {"type": "string", "description": "Command to execute"},
-        "inputOnly": {"type": "boolean", "description": "Input only mode (no enter)"},
+        "command": {"type": "string", "description": "Single command to execute"},
+        "commands": {"type": "array", "items": {"type": "object"}, "description": "Multiple commands with delays"},
         "labels": {"type": "array", "items": {"type": "string"}, "description": "Tags/labels for the command"}
       },
-      "required": ["name", "command"]
+      "required": ["name"]
     }
   }
   ```
 
-- `run_quick_command`：运行快捷命令
+- `run_electerm_quick_command`：运行快捷命令
   ```json
   {
-    "name": "run_quick_command",
-    "description": "Run a quick command in the active terminal",
+    "name": "run_electerm_quick_command",
+    "description": "Run an electerm quick command in the active terminal",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1012,11 +1084,11 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `delete_quick_command`：删除快捷命令
+- `delete_electerm_quick_command`：删除快捷命令
   ```json
   {
-    "name": "delete_quick_command",
-    "description": "Delete a quick command",
+    "name": "delete_electerm_quick_command",
+    "description": "Delete an electerm quick command",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1028,11 +1100,11 @@ MCP 组件由几个关键组件组成：
   ```
 
 #### 历史记录（如果启用）
-- `list_history`：列出连接历史记录
+- `list_electerm_history`：列出连接历史记录
   ```json
   {
-    "name": "list_history",
-    "description": "List connection history",
+    "name": "list_electerm_history",
+    "description": "List electerm connection history",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1042,30 +1114,30 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-- `clear_history`：清除连接历史记录
+- `clear_electerm_history`：清除连接历史记录
   ```json
   {
-    "name": "clear_history",
-    "description": "Clear connection history",
+    "name": "clear_electerm_history",
+    "description": "Clear electerm connection history",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
 #### 文件传输（如果启用）
-- `list_transfers`：列出活动传输
+- `list_electerm_transfers`：列出活动传输
   ```json
   {
-    "name": "list_transfers",
-    "description": "List active file transfers",
+    "name": "list_electerm_transfers",
+    "description": "List active electerm file transfers",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
 
-- `list_transfer_history`：列出传输历史记录
+- `list_electerm_transfer_history`：列出传输历史记录
   ```json
   {
-    "name": "list_transfer_history",
-    "description": "List file transfer history",
+    "name": "list_electerm_transfer_history",
+    "description": "List electerm file transfer history",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1076,29 +1148,11 @@ MCP 组件由几个关键组件组成：
   ```
 
 #### 设置（如果启用）
-- `get_settings`：获取应用程序设置
+- `get_electerm_settings`：获取应用程序设置
   ```json
   {
-    "name": "get_settings",
-    "description": "Get current application settings",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_terminal_themes`：列出终端主题
-  ```json
-  {
-    "name": "list_terminal_themes",
-    "description": "List available terminal themes",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_ui_themes`：列出 UI 主题
-  ```json
-  {
-    "name": "list_ui_themes",
-    "description": "List available UI themes",
+    "name": "get_electerm_settings",
+    "description": "Get current electerm application settings",
     "inputSchema": {"type": "object", "properties": {}}
   }
   ```
@@ -1161,7 +1215,7 @@ async function example() {
       id: 3,
       method: 'tools/call',
       params: {
-        name: 'open_local_terminal',
+        name: 'open_electerm_local_terminal',
         arguments: {}
       }
     }, {
@@ -1178,7 +1232,7 @@ async function example() {
       id: 4,
       method: 'tools/call',
       params: {
-        name: 'send_terminal_command',
+        name: 'send_electerm_terminal_command',
         arguments: { command: 'echo "Hello from MCP!"' }
       }
     }, {
@@ -1195,7 +1249,7 @@ async function example() {
       id: 5,
       method: 'tools/call',
       params: {
-        name: 'get_terminal_output',
+        name: 'get_electerm_terminal_output',
         arguments: { lines: 10 }
       }
     }, {
@@ -1259,5 +1313,3 @@ MCP 服务器提供详细的错误响应：
 - 工具列出和调用
 - 会话管理
 - 各种场景下的错误处理
-
-运行测试：`npm run test2`（包括 MCP 组件测试）
