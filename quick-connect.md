@@ -298,6 +298,12 @@ user@host
 user@host:22
 192.168.1.100
 192.168.1.100:22
+# Hostname with colon (e.g., local hostnames)
+localhost:23344
+my-server:2222
+# User with hostname and port
+user@localhost:23344
+user@my-server:2222
 ```
 
 ---
