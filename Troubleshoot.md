@@ -1,7 +1,7 @@
 ## Run electerm from command line（从命令行运行electerm）
 
 - Mac: `/Applications/electerm.app/Contents/MacOS/electerm`
-- Linux: `electerm`
+- Linux: `path/to/electerm`
 - Windows: `path\to\electerm.exe`
 
 ## Clear electerm data（清除electerm数据）
