@@ -2,6 +2,9 @@
 
 Quick connect allows you to quickly connect to remote servers without saving bookmarks.
 
+<img width="532" height="340" alt="Image" src="https://github.com/user-attachments/assets/f1cbf7f0-1aad-4249-8c97-8d6b937cca83" />
+<img width="449" height="243" alt="Image" src="https://github.com/user-attachments/assets/754cb906-0d0a-4990-8355-97915ab23efc" />
+
 ## Quick Links / 快速链接
 
 - [English](#english)
