@@ -12,7 +12,7 @@ Login to github, goto https://github.com/settings/tokens/new to create new perso
 
 ## About Gist ID
 
-If do not provide gist ID, electerm would create one personal secret gist, you could use existing gist, or create new secret gist from https://gist.github.com/, you can get gist id from url, url is like `https://gist.github.com/your-name/xxxxxxxx`, `xxxxxxxx` would be gist ID.
+You should use existing gist, or create new secret gist from https://gist.github.com/, you can get gist id from url, url is like `https://gist.github.com/your-name/xxxxxxxx`, `xxxxxxxx` would be gist ID.
 
 ## About Encrypt password
 
@@ -26,7 +26,7 @@ It is optional, if you use it, make sure you remember it, or would lose the book
 
 ## 关于 Gist ID
 
-如果不提供 gist ID，electerm 会创建一个个人秘密 gist，您可以使用现有的 gist，或从 https://gist.github.com/ 创建新的秘密 gist，您可以从 URL 中获取 gist ID，URL 像 `https://gist.github.com/your-name/xxxxxxxx`，`xxxxxxxx` 将是 gist ID。
+您需要使用现有的 gist，或从 https://gist.github.com/ 创建新的秘密 gist，您可以从 URL 中获取 gist ID，URL 像 `https://gist.github.com/your-name/xxxxxxxx`，`xxxxxxxx` 将是 gist ID。
 
 ## 关于加密密码
 
