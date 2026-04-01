@@ -14,6 +14,7 @@ WebDAV sync allows you to synchronize your electerm data (bookmarks, settings, t
 
 - **Nextcloud** - Recommended, full-featured cloud platform
 - **ownCloud** - Similar to Nextcloud
+- **Jianguoyun (坚果云)** - Free tier available, Chinese service
 - **Apache with mod_dav** - Simple WebDAV server
 - **nginx with nginx-dav-ext-module** - High-performance option
 - **Any standards-compliant WebDAV server**
@@ -139,6 +140,7 @@ WebDAV 同步允许您将 electerm 数据（书签、设置、主题等）同步
 
 ### 支持的 WebDAV 服务器
 
+- **坚果云** - 免费额度，国产服务
 - **Nextcloud** - 推荐，功能全面的云平台
 - **ownCloud** - 类似 Nextcloud
 - **Apache with mod_dav** - 简单的 WebDAV 服务器
