@@ -124,6 +124,7 @@ The WebDAV sync uses standard WebDAV methods:
 
 | Service | WebDAV URL Format |
 |---------|-------------------|
+| Jianguoyun | `https://dav.jianguoyun.com/dav/` |
 | Nextcloud | `https://server.com/remote.php/dav/files/username` |
 | ownCloud | `https://server.com/remote.php/dav/files/username` |
 | Apache | `http://server.com/dav/` |
@@ -243,6 +244,7 @@ electerm 在 WebDAV 服务器上以下列结构存储同步数据：
 
 | 服务 | WebDAV URL 格式 |
 |------|------------------|
+| 坚果云 | `https://dav.jianguoyun.com/dav/` |
 | Nextcloud | `https://server.com/remote.php/dav/files/username` |
 | ownCloud | `https://server.com/remote.php/dav/files/username` |
 | Apache | `http://server.com/dav/` |
