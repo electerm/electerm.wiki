@@ -1,5 +1,7 @@
 # MCP Widget Usage Guide
 
+<img width="1156" height="782" alt="Image" src="https://github.com/user-attachments/assets/3b2d727b-5214-4d11-934b-4145520050f8" />
+
 [English](#english) | [中文](#中文)
 
 ## English
