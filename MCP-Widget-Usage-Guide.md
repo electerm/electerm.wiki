@@ -20,6 +20,8 @@ The MCP (Model Context Protocol) widget is a built-in Electerm widget that expos
 - **CORS Support**: Allows cross-origin requests for web-based integrations
 - **IPC Communication**: Uses Electron's IPC to communicate with the main Electerm application
 - **Configurable APIs**: Enable/disable different API groups based on needs
+- **SFTP Support**: Full SFTP operations (list, stat, read, delete, upload, download)
+- **Zmodem Support**: File transfer via trzsz/rzsz protocols
 
 ### Configuration
 
@@ -29,9 +31,7 @@ The MCP widget can be configured with the following options:
 - **Port**: Port number to listen on (default: `30837`)
 - **Enable Bookmarks**: Enable bookmark management APIs (default: `true`)
 - **Enable Bookmark Groups**: Enable bookmark group APIs (default: `true`)
-- **Enable Quick Commands**: Enable quick command APIs (default: `true`)
-- **Enable History**: Enable history APIs (default: `true`)
-- **Enable Transfer**: Enable file transfer APIs (default: `false`)
+- **Enable SFTP**: Enable SFTP APIs (list, stat, read, delete, upload, download, trzsz) (default: `true`)
 - **Enable Settings**: Enable settings APIs (default: `false`)
 
 ### Architecture
@@ -468,26 +468,138 @@ The MCP widget consists of several key components:
   }
   ```
 
-#### File Transfer (if enabled)
-- `list_electerm_transfers`: List active transfers
+#### SFTP APIs (if enabled)
+- `electerm_sftp_list`: List remote directory contents
   ```json
   {
-    "name": "list_electerm_transfers",
-    "description": "List active electerm file transfers",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_electerm_transfer_history`: List transfer history
-  ```json
-  {
-    "name": "list_electerm_transfer_history",
-    "description": "List electerm file transfer history",
+    "name": "electerm_sftp_list",
+    "description": "List files and folders in a remote directory on the SSH-connected tab",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "limit": {"type": "number", "description": "Max number of entries"}
-      }
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote directory path to list"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_stat`: Get remote file/directory info
+  ```json
+  {
+    "name": "electerm_sftp_stat",
+    "description": "Get file or directory stat/info on the remote SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_read_file`: Read remote file content
+  ```json
+  {
+    "name": "electerm_sftp_read_file",
+    "description": "Read the content of a remote file on the SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file path to read"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_del_file_or_folder`: Delete remote file or folder
+  ```json
+  {
+    "name": "electerm_sftp_del_file_or_folder",
+    "description": "Delete a file or folder on the remote SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path to delete"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_upload`: Upload file via SFTP
+  ```json
+  {
+    "name": "electerm_sftp_upload",
+    "description": "Upload a local file or folder to the remote SSH server using the SFTP transfer panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "localPath": {"type": "string", "description": "Local file or folder path to upload"},
+        "remotePath": {"type": "string", "description": "Remote destination path"},
+        "conflictPolicy": {"type": "string", "enum": ["overwrite", "rename"], "description": "Conflict policy: overwrite or rename (default: overwrite)"}
+      },
+      "required": ["localPath", "remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_download`: Download file via SFTP
+  ```json
+  {
+    "name": "electerm_sftp_download",
+    "description": "Download a remote file or folder from the SSH server to a local path using the SFTP transfer panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path to download"},
+        "localPath": {"type": "string", "description": "Local destination path"},
+        "conflictPolicy": {"type": "string", "enum": ["overwrite", "rename"], "description": "Conflict policy: overwrite or rename (default: overwrite)"}
+      },
+      "required": ["remotePath", "localPath"]
+    }
+  }
+  ```
+
+- `electerm_zmodem_upload`: Upload files via trzsz/rzsz
+  ```json
+  {
+    "name": "electerm_zmodem_upload",
+    "description": "Upload local files to the remote SSH server using trzsz (trz) or rzsz (rz). The SSH tab must have the chosen protocol installed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "files": {"type": "array", "items": {"type": "string"}, "description": "List of local file paths to upload"},
+        "protocol": {"type": "string", "enum": ["trzsz", "rzsz"], "description": "Transfer protocol: trzsz (trz) or rzsz (rz) (default: rzsz)"}
+      },
+      "required": ["files"]
+    }
+  }
+  ```
+
+- `electerm_zmodem_download`: Download files via trzsz/rzsz
+  ```json
+  {
+    "name": "electerm_zmodem_download",
+    "description": "Download remote files from the SSH server using trzsz (tsz) or rzsz (sz). The SSH tab must have the chosen protocol installed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remoteFiles": {"type": "array", "items": {"type": "string"}, "description": "List of remote file paths to download"},
+        "saveFolder": {"type": "string", "description": "Local folder path to save downloaded files"},
+        "protocol": {"type": "string", "enum": ["trzsz", "rzsz"], "description": "Transfer protocol: trzsz (tsz) or rzsz (sz) (default: rzsz)"}
+      },
+      "required": ["remoteFiles", "saveFolder"]
     }
   }
   ```
@@ -657,6 +769,9 @@ The widget includes comprehensive tests that verify:
 - MCP protocol initialization
 - Tool listing and calling
 - Session management
+- SFTP operations (list, stat, read, delete)
+- File transfer operations (upload, download)
+- Zmodem operations (trzsz/rzsz upload/download)
 - Error handling in various scenarios
 
 Run tests with: `npm run test2` (includes MCP widget tests)
@@ -677,6 +792,8 @@ MCP (Model Context Protocol) 组件是 Electerm 的内置组件，通过模型�
 - **CORS 支持**：允许跨域请求，支持网页集成
 - **IPC 通信**：使用 Electron 的 IPC 与主 Electerm 应用程序通信
 - **可配置 API**：根据需要启用/禁用不同的 API 组
+- **SFTP 支持**：完整的 SFTP 操作（列表、stat、读取、删除、上传、下载）
+- **Zmodem 支持**：通过 trzsz/rzsz 协议进行文件传输
 
 ### 配置选项
 
@@ -686,9 +803,7 @@ MCP 组件可以配置以下选项：
 - **端口**：监听端口号（默认：`30837`）
 - **启用书签**：启用书签管理 API（默认：`true`）
 - **启用书签组**：启用书签组 API（默认：`true`）
-- **启用快捷命令**：启用快捷命令 API（默认：`true`）
-- **启用历史记录**：启用历史记录 API（默认：`true`）
-- **启用传输**：启用文件传输 API（默认：`false`）
+- **启用 SFTP**：启用 SFTP API（列表、stat、读取、删除、上传、下载、trzsz）（默认：`true`）
 - **启用设置**：启用设置 API（默认：`false`）
 
 ### 架构
@@ -1125,26 +1240,138 @@ MCP 组件由几个关键组件组成：
   }
   ```
 
-#### 文件传输（如果启用）
-- `list_electerm_transfers`：列出活动传输
+#### SFTP API（如果启用）
+- `electerm_sftp_list`：列出远程目录内容
   ```json
   {
-    "name": "list_electerm_transfers",
-    "description": "List active electerm file transfers",
-    "inputSchema": {"type": "object", "properties": {}}
-  }
-  ```
-
-- `list_electerm_transfer_history`：列出传输历史记录
-  ```json
-  {
-    "name": "list_electerm_transfer_history",
-    "description": "List electerm file transfer history",
+    "name": "electerm_sftp_list",
+    "description": "List files and folders in a remote directory on the SSH-connected tab",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "limit": {"type": "number", "description": "Max number of entries"}
-      }
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote directory path to list"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_stat`：获取远程文件/目录信息
+  ```json
+  {
+    "name": "electerm_sftp_stat",
+    "description": "Get file or directory stat/info on the remote SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_read_file`：读取远程文件内容
+  ```json
+  {
+    "name": "electerm_sftp_read_file",
+    "description": "Read the content of a remote file on the SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file path to read"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_del_file_or_folder`：删除远程文件或文件夹
+  ```json
+  {
+    "name": "electerm_sftp_del_file_or_folder",
+    "description": "Delete a file or folder on the remote SSH server",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path to delete"}
+      },
+      "required": ["remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_upload`：通过 SFTP 上传文件
+  ```json
+  {
+    "name": "electerm_sftp_upload",
+    "description": "Upload a local file or folder to the remote SSH server using the SFTP transfer panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "localPath": {"type": "string", "description": "Local file or folder path to upload"},
+        "remotePath": {"type": "string", "description": "Remote destination path"},
+        "conflictPolicy": {"type": "string", "enum": ["overwrite", "rename"], "description": "Conflict policy: overwrite or rename (default: overwrite)"}
+      },
+      "required": ["localPath", "remotePath"]
+    }
+  }
+  ```
+
+- `electerm_sftp_download`：通过 SFTP 下载文件
+  ```json
+  {
+    "name": "electerm_sftp_download",
+    "description": "Download a remote file or folder from the SSH server to a local path using the SFTP transfer panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remotePath": {"type": "string", "description": "Remote file or directory path to download"},
+        "localPath": {"type": "string", "description": "Local destination path"},
+        "conflictPolicy": {"type": "string", "enum": ["overwrite", "rename"], "description": "Conflict policy: overwrite or rename (default: overwrite)"}
+      },
+      "required": ["remotePath", "localPath"]
+    }
+  }
+  ```
+
+- `electerm_zmodem_upload`：通过 trzsz/rzsz 上传文件
+  ```json
+  {
+    "name": "electerm_zmodem_upload",
+    "description": "Upload local files to the remote SSH server using trzsz (trz) or rzsz (rz). The SSH tab must have the chosen protocol installed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "files": {"type": "array", "items": {"type": "string"}, "description": "List of local file paths to upload"},
+        "protocol": {"type": "string", "enum": ["trzsz", "rzsz"], "description": "Transfer protocol: trzsz (trz) or rzsz (rz) (default: rzsz)"}
+      },
+      "required": ["files"]
+    }
+  }
+  ```
+
+- `electerm_zmodem_download`：通过 trzsz/rzsz 下载文件
+  ```json
+  {
+    "name": "electerm_zmodem_download",
+    "description": "Download remote files from the SSH server using trzsz (tsz) or rzsz (sz). The SSH tab must have the chosen protocol installed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {"type": "string", "description": "SSH tab ID (default: active tab)"},
+        "remoteFiles": {"type": "array", "items": {"type": "string"}, "description": "List of remote file paths to download"},
+        "saveFolder": {"type": "string", "description": "Local folder path to save downloaded files"},
+        "protocol": {"type": "string", "enum": ["trzsz", "rzsz"], "description": "Transfer protocol: trzsz (tsz) or rzsz (sz) (default: rzsz)"}
+      },
+      "required": ["remoteFiles", "saveFolder"]
     }
   }
   ```
@@ -1314,4 +1541,7 @@ MCP 服务器提供详细的错误响应：
 - MCP 协议初始化
 - 工具列出和调用
 - 会话管理
+- SFTP 操作（列表、stat、读取、删除）
+- 文件传输操作（上传、下载）
+- Zmodem 操作（trzsz/rzsz 上传/下载）
 - 各种场景下的错误处理
