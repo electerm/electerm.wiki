@@ -29,21 +29,30 @@ Every step shares the following top-level fields:
 |-------|------|----------|-------------|
 | `name` | string | Yes | Human-readable step label shown in the log |
 | `action` | string | Yes | Action type (see below) |
-| `params` | object | Yes* | Action-specific parameters (see each action) |
 | `prevDelay` | number | No | Milliseconds to wait **before** this step runs |
 | `afterDelay` | number | No | Milliseconds to wait **after** this step completes |
 
-Action-specific parameters are always placed inside the `params` object. Example skeleton:
+For `connect` action, parameters are placed inside the `params` object. For all other actions, parameters are at the top level (flat format):
 
 ```json
 {
-  "name": "My Step",
-  "action": "command",
-  "prevDelay": 500,
-  "afterDelay": 200,
+  "name": "Connect to Server",
+  "action": "connect",
   "params": {
-    "command": "echo hello"
+    "host": "192.168.1.100",
+    "port": 22,
+    "username": "root",
+    "password": "your_password"
   }
+}
+```
+
+```json
+{
+  "name": "Run Command",
+  "action": "command",
+  "afterDelay": 500,
+  "command": "ls -la /tmp"
 }
 ```
 
@@ -104,9 +113,7 @@ Execute a command in the current terminal tab.
   "name": "List Files",
   "action": "command",
   "afterDelay": 500,
-  "params": {
-    "command": "ls -la /tmp"
-  }
+  "command": "ls -la /tmp"
 }
 ```
 
@@ -124,10 +131,8 @@ Upload a local file or folder to the remote server via SFTP.
   "name": "Upload Config File",
   "action": "sftp_upload",
   "afterDelay": 200,
-  "params": {
-    "localPath": "/local/config/app.json",
-    "remotePath": "/etc/app/config.json"
-  }
+  "localPath": "/local/config/app.json",
+  "remotePath": "/etc/app/config.json"
 }
 ```
 
@@ -146,10 +151,8 @@ Download a remote file or folder from the server via SFTP.
   "name": "Download Log File",
   "action": "sftp_download",
   "afterDelay": 200,
-  "params": {
-    "remotePath": "/var/log/app.log",
-    "localPath": "/local/logs/app.log"
-  }
+  "remotePath": "/var/log/app.log",
+  "localPath": "/local/logs/app.log"
 }
 ```
 
@@ -179,43 +182,40 @@ Download a remote file or folder from the server via SFTP.
     "name": "Create test file",
     "action": "command",
     "afterDelay": 500,
-    "params": {
-      "command": "echo 'hello batch-op' > /tmp/batch_test.txt && echo '[LOG] File created'"
-    }
+    "command": "echo 'hello batch-op' > /tmp/batch_test.txt && echo '[LOG] File created'"
   },
   {
     "name": "Log file content",
     "action": "command",
-    "params": {
-      "command": "cat /tmp/batch_test.txt"
-    }
+    "command": "cat /tmp/batch_test.txt"
   },
   {
     "name": "Download test file",
     "action": "sftp_download",
     "afterDelay": 200,
-    "params": {
-      "remotePath": "/tmp/batch_test.txt",
-      "localPath": "/tmp/batch_test_local.txt"
-    }
+    "remotePath": "/tmp/batch_test.txt",
+    "localPath": "/tmp/batch_test_local.txt"
   },
   {
     "name": "Delete remote source file",
     "action": "command",
     "afterDelay": 200,
-    "params": {
-      "command": "rm -f /tmp/batch_test.txt && echo '[LOG] Remote source deleted'"
-    }
+    "command": "rm -f /tmp/batch_test.txt && echo '[LOG] Remote source deleted'"
   },
   {
     "name": "Upload file back",
     "action": "sftp_upload",
     "afterDelay": 200,
-    "params": {
-      "localPath": "/tmp/batch_test_local.txt",
-      "remotePath": "/tmp/batch_test_uploaded.txt"
-    }
+    "localPath": "/tmp/batch_test_local.txt",
+    "remotePath": "/tmp/batch_test_uploaded.txt"
   },
+  {
+    "name": "Verify and clean up",
+    "action": "command",
+    "command": "ls -la /tmp/batch_test_uploaded.txt && rm -f /tmp/batch_test*.txt && echo '[LOG] All done'"
+  }
+]
+```
   {
     "name": "Verify and clean up",
     "action": "command",
@@ -257,7 +257,7 @@ Use `prevDelay` and `afterDelay` on any step to insert pauses without a dedicate
   "action": "command",
   "prevDelay": 1000,
   "afterDelay": 500,
-  "params": { "command": "systemctl status nginx" }
+  "command": "systemctl status nginx"
 }
 ```
 
@@ -332,21 +332,30 @@ Tunnel types:
 |------|------|------|------|
 | `name` | string | 是 | 步骤名称，显示在日志中 |
 | `action` | string | 是 | 操作类型（见下方） |
-| `params` | object | 是* | 操作专属参数（见各操作说明） |
 | `prevDelay` | number | 否 | 步骤执行**前**等待的毫秒数 |
 | `afterDelay` | number | 否 | 步骤执行**后**等待的毫秒数 |
 
-操作专属参数始终放在 `params` 对象中。示例骨架：
+对于 `connect` 操作，参数放在 `params` 对象中。其他操作使用扁平格式（参数在顶层）：
 
 ```json
 {
-  "name": "我的步骤",
-  "action": "command",
-  "prevDelay": 500,
-  "afterDelay": 200,
+  "name": "连接服务器",
+  "action": "connect",
   "params": {
-    "command": "echo hello"
+    "host": "192.168.1.100",
+    "port": 22,
+    "username": "root",
+    "password": "your_password"
   }
+}
+```
+
+```json
+{
+  "name": "运行命令",
+  "action": "command",
+  "afterDelay": 500,
+  "command": "ls -la /tmp"
 }
 ```
 
@@ -407,9 +416,7 @@ Tunnel types:
   "name": "列出文件",
   "action": "command",
   "afterDelay": 500,
-  "params": {
-    "command": "ls -la /tmp"
-  }
+  "command": "ls -la /tmp"
 }
 ```
 
@@ -427,10 +434,8 @@ Tunnel types:
   "name": "上传配置文件",
   "action": "sftp_upload",
   "afterDelay": 200,
-  "params": {
-    "localPath": "/local/config/app.json",
-    "remotePath": "/etc/app/config.json"
-  }
+  "localPath": "/local/config/app.json",
+  "remotePath": "/etc/app/config.json"
 }
 ```
 
@@ -449,10 +454,8 @@ Tunnel types:
   "name": "下载日志文件",
   "action": "sftp_download",
   "afterDelay": 200,
-  "params": {
-    "remotePath": "/var/log/app.log",
-    "localPath": "/local/logs/app.log"
-  }
+  "remotePath": "/var/log/app.log",
+  "localPath": "/local/logs/app.log"
 }
 ```
 
@@ -482,43 +485,40 @@ Tunnel types:
     "name": "创建测试文件",
     "action": "command",
     "afterDelay": 500,
-    "params": {
-      "command": "echo 'hello batch-op' > /tmp/batch_test.txt && echo '[LOG] 文件已创建'"
-    }
+    "command": "echo 'hello batch-op' > /tmp/batch_test.txt && echo '[LOG] 文件已创建'"
   },
   {
     "name": "查看文件内容",
     "action": "command",
-    "params": {
-      "command": "cat /tmp/batch_test.txt"
-    }
+    "command": "cat /tmp/batch_test.txt"
   },
   {
     "name": "下载测试文件",
     "action": "sftp_download",
     "afterDelay": 200,
-    "params": {
-      "remotePath": "/tmp/batch_test.txt",
-      "localPath": "/tmp/batch_test_local.txt"
-    }
+    "remotePath": "/tmp/batch_test.txt",
+    "localPath": "/tmp/batch_test_local.txt"
   },
   {
     "name": "删除远程源文件",
     "action": "command",
     "afterDelay": 200,
-    "params": {
-      "command": "rm -f /tmp/batch_test.txt && echo '[LOG] 远程源文件已删除'"
-    }
+    "command": "rm -f /tmp/batch_test.txt && echo '[LOG] 远程源文件已删除'"
   },
   {
     "name": "将文件上传回服务器",
     "action": "sftp_upload",
     "afterDelay": 200,
-    "params": {
-      "localPath": "/tmp/batch_test_local.txt",
-      "remotePath": "/tmp/batch_test_uploaded.txt"
-    }
+    "localPath": "/tmp/batch_test_local.txt",
+    "remotePath": "/tmp/batch_test_uploaded.txt"
   },
+  {
+    "name": "验证并清理",
+    "action": "command",
+    "command": "ls -la /tmp/batch_test_uploaded.txt && rm -f /tmp/batch_test*.txt && echo '[LOG] 全部完成'"
+  }
+]
+```
   {
     "name": "验证并清理",
     "action": "command",
@@ -560,7 +560,7 @@ electerm -bo "/path/to/workflow.json"
   "action": "command",
   "prevDelay": 1000,
   "afterDelay": 500,
-  "params": { "command": "systemctl status nginx" }
+  "command": "systemctl status nginx"
 }
 ```
 
