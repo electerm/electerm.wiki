@@ -30,6 +30,7 @@
 
       - If the AI returned multiple bookmarks (an array), they will be created in batch.
 
+You can also create bookmark data use any llm chat: https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data
 
    ## 中文
 
@@ -56,3 +57,6 @@
    5. 点击“确认”以创建书签。
 
       - 如果 AI 返回的是多个书签（数组），将会批量创建。
+
+
+也可以使用大模型对话创建electerm书签数据: https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data
