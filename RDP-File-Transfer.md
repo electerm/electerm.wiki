@@ -21,7 +21,7 @@ RDP file transfer allows you to transfer files between your local machine and th
 2. Select one or more files from the file dialog
 3. A message will appear indicating the files are ready to upload
 4. The upload icon will start **flashing** to indicate it's ready
-5. **Paste** (Ctrl+V) on the remote desktop to complete the upload
+5. **Paste** (use Ctrl+V or from context menu) on the remote desktop to complete the upload
 
 ### Download Files from Remote
 
@@ -41,7 +41,7 @@ RDP file transfer allows you to transfer files between your local machine and th
 2. 从文件对话框中选择一个或多个文件
 3. 会出现提示消息，表示文件已准备好上传
 4. 上传图标会开始**闪烁**，表示已就绪
-5. 在远程桌面上**粘贴** (Ctrl+V) 完成上传
+5. 在远程桌面上**粘贴** (Ctrl+V或者右键粘贴) 完成上传
 
 ### 从远程下载文件
 
