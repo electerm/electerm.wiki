@@ -6,7 +6,9 @@
 
 ## English
 
-ElecTerm supports integration with various AI models through an OpenAI-compatible API. This guide will help you understand and set up the AI configuration. Please [create a issue](https://github.com/electerm/electerm/issues/new/choose) if you have other AI API need to be suppoorted.
+electerm supports integration with any AI models through an OpenAI-compatible API.
+
+You can just use a free API to do it, since it would cost that much tokens: https://github.com/cheahjs/free-llm-api-resources
 
 ![Image](https://github.com/user-attachments/assets/5571ddfe-0613-4441-9702-9a0d80bfe7e5)
 ![Image](https://github.com/user-attachments/assets/eb5c07e6-bb6f-44bf-9aa6-9ab02be2add6)
@@ -69,7 +71,9 @@ For more information on specific providers:
 
 # AI 配置指南
 
-ElecTerm 支持通过兼容 OpenAI 的 API 集成各种 AI 模型。本指南将帮助您理解和设置 AI 配置。
+electerm 支持通过兼容 OpenAI 的 API 集成各种 AI 模型。本指南将帮助您理解和设置 AI 配置。
+
+完全可以使用免费的API服务，因为在electerm里token使用量不大，https://github.com/cheahjs/free-llm-api-resources
 
 ## 配置选项
 
