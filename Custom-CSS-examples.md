@@ -54,3 +54,11 @@ To swap the local and remote sections in sftp panel(交换sftp面板的本地和
   order: 2;
 }
 ```
+
+To hide AI suggestion menu(隐藏AI建议菜单):
+
+```css
+.terminal-suggestions-sticky {
+  display: none;
+}
+```
