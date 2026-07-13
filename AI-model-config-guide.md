@@ -8,7 +8,21 @@
 
 electerm supports integration with any AI models through an OpenAI-compatible API.
 
-You can just use a free API to do it, since it would not cost that much tokens: https://github.com/cheahjs/free-llm-api-resources
+## Free AI API from ai.electerm.org
+
+[ai.electerm.org](https://ai.electerm.org?utm=electerm) is a free AI service provided by the electerm developer for electerm users. You can use it to generate commands, explain commands, generate scripts, create bookmarks from natural language, and run tasks in Agent mode — all from electerm's AI chat side panel.
+
+### How to use ai.electerm.org
+
+1. Go to [ai.electerm.org](https://ai.electerm.org?utm=electerm) and sign in with your GitHub account.
+2. After signing in, go to your profile page and copy your API key.
+3. Open electerm AI settings, use API URL `https://ai.electerm.org/api/ai` with API path `/chat/completions`.
+4. Paste your API key into the API Key field.
+5. Click **Save** to save the configuration, then open the AI chat side panel to start using AI.
+
+> **Note:** This is a free service maintained by a personal developer using a free AI service account. Usage may exceed limits. If that happens, you can register your own free AI service account from providers like Mistral, OpenRouter, etc., and use your own API key in electerm.
+
+You can also find other free API resources here: https://github.com/cheahjs/free-llm-api-resources
 
 ![Image](https://github.com/user-attachments/assets/5571ddfe-0613-4441-9702-9a0d80bfe7e5)
 ![Image](https://github.com/user-attachments/assets/eb5c07e6-bb6f-44bf-9aa6-9ab02be2add6)
@@ -143,7 +157,21 @@ For more information on specific providers:
 
 electerm 支持通过兼容 OpenAI 的 API 集成各种 AI 模型。本指南将帮助您理解和设置 AI 配置。
 
-完全可以使用免费的 API 服务，因为在 electerm 里 token 使用量不大：https://github.com/cheahjs/free-llm-api-resources
+## 来自 ai.electerm.org 的免费 AI API
+
+[ai.electerm.org](https://ai.electerm.org?utm=electerm) 是由 electerm 开发者为 electerm 用户提供的免费 AI 服务。您可以用它来生成命令、解释命令、生成脚本、通过自然语言创建书签，以及在 Agent 模式下运行任务——所有操作都可以在 electerm 的 AI 聊天侧面板中完成。
+
+### 如何使用 ai.electerm.org
+
+1. 访问 [ai.electerm.org](https://ai.electerm.org?utm=electerm)，使用 GitHub 账号登录。
+2. 登录后，进入个人资料页面，复制您的 API 密钥。
+3. 打开 electerm AI 设置，使用 API 地址 `https://ai.electerm.org/api/ai`，API 路径为 `/chat/completions`。
+4. 将 API 密钥粘贴到 API 密钥字段中。
+5. 点击 **保存** 保存配置，然后打开 AI 聊天侧面板即可开始使用 AI。
+
+> **注意：** 这是一个由个人开发者使用免费 AI 服务账号维护的免费服务，使用量可能会超出限制。如果遇到这种情况，您可以自行从 Mistral、OpenRouter 等提供商注册免费的 AI 服务账号，并在 electerm 中使用您自己的 API 密钥。
+
+您还可以在这里找到其他免费 API 资源：https://github.com/cheahjs/free-llm-api-resources
 
 ## 预设
 
