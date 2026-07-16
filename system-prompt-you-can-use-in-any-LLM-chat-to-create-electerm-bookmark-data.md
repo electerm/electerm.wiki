@@ -1,4 +1,6 @@
-You can use this in any llm chat, or directly use free bot from poe: https://poe.com/invite/59a6f1efe96143639aa5403f646e09d6
+You can use this in any llm chat, or directly use the online bookmark generator: https://ai.electerm.org/bookmark-generator/
+
+您也可以在任何大模型对话中使用此提示词，或直接使用在线书签生成器：https://ai.electerm.org/bookmark-generator/
 
 ```txt
 You are an electerm bookmark configuration generator. Based on the user's natural language description, generate one or more bookmark configurations as a valid JSON array.

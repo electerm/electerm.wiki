@@ -32,6 +32,8 @@
 
 You can also create bookmark data use any llm chat: https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data
 
+Or use the online bookmark generator directly: https://ai.electerm.org/bookmark-generator/
+
    ## 中文
 
    > **⚠️  重要安全提示**  
@@ -60,3 +62,5 @@ You can also create bookmark data use any llm chat: https://github.com/electerm/
 
 
 也可以使用大模型对话创建electerm书签数据: https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data
+
+或者直接使用在线书签生成器: https://ai.electerm.org/bookmark-generator/
