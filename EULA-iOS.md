@@ -46,7 +46,7 @@ We reserve the right to moderate, hide, or terminate access to sync features or 
 
 If you encounter abusive or objectionable content, you can report it through the in-app report mechanism (Settings / Help). We will review reports and take appropriate action, which may include hiding the content or terminating the offending user's access.
 
-Contact for moderation concerns: **[your contact email]**
+Contact for moderation concerns: **zxdong@gmail.com**
 
 ### 9. Disclaimer of Warranty
 
@@ -62,7 +62,7 @@ We may update this EULA from time to time. Continued use of the App after change
 
 ### 12. Contact
 
-For questions about this EULA, contact: **[your contact email]**
+For questions about this EULA, contact: **zxdong@gmail.com**
 
 ---
 
@@ -108,7 +108,7 @@ For questions about this EULA, contact: **[your contact email]**
 
 如果您遇到辱骂性或违规内容，可通过 App 内的举报机制（设置 / 帮助）进行举报。我们将审核举报并采取适当措施，可能包括隐藏该内容或终止违规用户的访问权限。
 
-内容审核相关联系邮箱：**your contact email**
+内容审核相关联系邮箱：**zxdong@gmail.com**
 
 ### 9. 免责声明
 
@@ -124,4 +124,4 @@ For questions about this EULA, contact: **[your contact email]**
 
 ### 12. 联系方式
 
-如对本 EULA 有疑问，请联系：**your contact email**
+如对本 EULA 有疑问，请联系：**zxdong@gmail.com**
