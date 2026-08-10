@@ -8,6 +8,8 @@
 
 This End User License Agreement ("EULA") governs your use of **electerm for iOS** (the "App"), an iOS build of electerm based on electerm-web (a Node.js server running behind a WebView via `@capawesome/capacitor-nodejs`).
 
+All data you create or sync in the App is **private to you** — stored in your own accounts and devices, and never publicly displayed or shared with other users. The App does **not** host a public user-generated content feed.
+
 ### 1. Acceptance of Terms
 
 By downloading, installing, or using the App, you agree to be bound by this EULA. The App presents this agreement at first launch; by continuing to use the App you acknowledge and accept these terms.
@@ -16,11 +18,11 @@ By downloading, installing, or using the App, you agree to be bound by this EULA
 
 Subject to your compliance with this EULA, we grant you a limited, non-exclusive, non-transferable, revocable license to use the App for personal or internal business purposes.
 
-### 3. User-Generated Content and Objectionable Material
+### 3. Private Data and Objectionable Material
 
-The App supports user-generated content ("UGC"), including but not limited to synced bookmarks, connection profiles, notes, and AI-generated or AI-assisted content.
+All data you create or sync in the App — including bookmarks, connection profiles, notes, and AI queries/responses — is stored in your own accounts and devices and is **private to you**. The App does **not** host or publicly display a shared user-generated content feed, and your data is not visible to other users.
 
-Users are **strictly prohibited** from generating, uploading, syncing, or sharing content that is objectionable, abusive, defamatory, harassing, hateful, sexually explicit, or otherwise unlawful. You are solely responsible for the content you create, sync, or transmit through the App.
+You are strictly prohibited from using the App to process content that is objectionable, abusive, defamatory, harassing, hateful, sexually explicit, or otherwise unlawful. You are solely responsible for the content you create, sync, or transmit through the App.
 
 ### 4. Sync Services
 
@@ -28,7 +30,8 @@ The App lets you synchronize your data using third-party or self-hosted services
 
 - You are solely responsible for the content transmitted and stored via your credentials and accounts;
 - Your data is handled according to the respective service provider's terms and privacy policy;
-- We do not control, store, or assume responsibility for data processed by these external services.
+- We do not control, store, or assume responsibility for data processed by these external services;
+- This sync data is private to you and is not publicly displayed.
 
 ### 5. AI Helper and Third-Party APIs (BYOK)
 
@@ -36,17 +39,15 @@ The App includes an AI helper that supports "Bring Your Own Key" (BYOK) mode. Wh
 
 ### 6. AI Content Warnings and Flagging
 
-The App displays an AI warning at the bottom of the AI chat box. When the App surfaces AI-generated or AI-assisted content in any feed, such content is clearly flagged as AI-generated. Users may flag AI-generated content they consider objectionable; flagged content is removed from the feed.
+The App displays an AI warning at the bottom of the AI chat box. When the App shows AI-generated or AI-assisted content in your own private view, such content is clearly flagged as AI-generated. You may flag AI-generated content you consider objectionable; flagged content is removed from your view.
 
 ### 7. Moderation and Termination
 
-We reserve the right to moderate, hide, or terminate access to sync features or in-app services for any user who violates these terms or attempts to bypass content filtering or flagging tools.
+The App does not host public user-generated content. We nevertheless reserve the right to restrict or terminate a user's access to sync or AI features if the App is used to process unlawful content or to abuse the service. Because no content is publicly displayed, no public reporting or content-moderation system is required.
 
-### 8. Reporting
+### 8. Contact
 
-If you encounter abusive or objectionable content, you can report it through the in-app report mechanism (Settings / Help). We will review reports and take appropriate action, which may include hiding the content or terminating the offending user's access.
-
-Contact for moderation concerns: **zxdong@gmail.com**
+Because the App does not publicly display user-generated content, no public reporting mechanism is required. If you have any concerns about the App or its use, you may contact us at **zxdong@gmail.com**.
 
 ### 9. Disclaimer of Warranty
 
@@ -70,6 +71,8 @@ For questions about this EULA, contact: **zxdong@gmail.com**
 
 本最终用户许可协议（"EULA"）适用于 **electerm for iOS**（以下简称"本 App"），即基于 electerm-web 构建的 iOS 版本（通过 `@capawesome/capacitor-nodejs` 在 WebView 中运行 Node.js 服务端）。
 
+您在本 App 中创建或同步的所有数据均**仅您本人可见**——存储于您自己的账户与设备中，绝不公开展示或与其他用户共享。本 App **不**托管任何公开的用户生成内容信息流。
+
 ### 1. 条款的接受
 
 下载、安装或使用本 App，即表示您同意受本 EULA 约束。本 App 会在首次启动时展示本协议；继续使用本 App 即表示您已知晓并接受这些条款。
@@ -78,11 +81,11 @@ For questions about this EULA, contact: **zxdong@gmail.com**
 
 在您遵守本 EULA 的前提下，我们授予您一项有限的、非独占的、不可转让的、可撤销的许可，供您出于个人或内部业务目的使用本 App。
 
-### 3. 用户生成内容与违规内容
+### 3. 私有数据与违规内容
 
-本 App 支持用户生成内容（"UGC"），包括但不限于同步的书签、连接配置、笔记，以及由 AI 生成或 AI 辅助生成的内容。
+您在 App 中创建或同步的所有数据——包括书签、连接配置、笔记以及 AI 提问/回答——均存储于您自己的账户与设备中，**仅您本人可见**。本 App **不**托管或公开展示任何共享的用户生成内容信息流，您的数据对其他用户不可见。
 
-用户**严禁**生成、上传、同步或分享违规、辱骂、诽谤、骚扰、仇恨、色情或其他非法内容。您对自己通过本 App 创建、同步或传输的内容承担全部责任。
+您严禁使用本 App 处理违规、辱骂、诽谤、骚扰、仇恨、色情或其他非法内容。您对自己通过本 App 创建、同步或传输的内容承担全部责任。
 
 ### 4. 同步服务
 
@@ -90,7 +93,8 @@ For questions about this EULA, contact: **zxdong@gmail.com**
 
 - 您对自己凭据和账户下传输、存储的内容承担全部责任；
 - 您的数据根据该等服务商各自的条款与隐私政策处理；
-- 我们不对这些外部服务处理的数据进行控制、存储或承担责任。
+- 我们不对这些外部服务处理的数据进行控制、存储或承担责任；
+- 这些同步数据仅您本人可见，不会公开展示。
 
 ### 5. AI 助手与第三方 API（BYOK）
 
@@ -98,17 +102,15 @@ For questions about this EULA, contact: **zxdong@gmail.com**
 
 ### 6. AI 内容警示与标记
 
-本 App 会在 AI 对话框底部显示 AI 警示。当 App 在任何信息流中展示 AI 生成或 AI 辅助的内容时，此类内容会被明确标记为 AI 生成。用户可以标记其认为违规的 AI 生成内容；被标记的内容将从信息流中移除。
+本 App 会在 AI 对话框底部显示 AI 警示。当 App 在您自己的私有视图中展示 AI 生成或 AI 辅助的内容时，此类内容会被明确标记为 AI 生成。您可以标记您认为违规的 AI 生成内容；被标记的内容将从您的视图中移除。
 
 ### 7. 内容审核与终止
 
-对于任何违反本条款或试图绕过内容过滤、标记工具的用户，我们保留审核、隐藏或终止其同步功能及 App 内服务访问的权利。
+本 App 不托管任何公开的用户生成内容。尽管如此，若 App 被用于处理非法内容或滥用服务，我们保留限制或终止该用户同步功能及 AI 功能访问的权利。由于不存在任何公开展示的内容，无需设立公开举报或内容审核系统。
 
-### 8. 举报机制
+### 8. 联系与举报
 
-如果您遇到辱骂性或违规内容，可通过 App 内的举报机制（设置 / 帮助）进行举报。我们将审核举报并采取适当措施，可能包括隐藏该内容或终止违规用户的访问权限。
-
-内容审核相关联系邮箱：**zxdong@gmail.com**
+由于本 App 不公开展示用户生成内容，无需设立公开举报机制。如您对 App 或其使用有任何疑问，可通过 **zxdong@gmail.com** 与我们联系。
 
 ### 9. 免责声明
 
