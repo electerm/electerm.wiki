@@ -24,7 +24,7 @@ Users are **strictly prohibited** from generating, uploading, syncing, or sharin
 
 ### 4. Sync Services
 
-The App lets you synchronize your data using third-party or self-hosted services, including **GitHub Gist, Gitee Gist, custom sync servers, WebDAV servers, and sync.html5beta.com**. When you configure and use any synchronization service, you acknowledge that:
+The App lets you synchronize your data using third-party or self-hosted services, including **GitHub Gist, Gitee Gist, custom sync servers, WebDAV servers, and sync.electerm.org**. When you configure and use any synchronization service, you acknowledge that:
 
 - You are solely responsible for the content transmitted and stored via your credentials and accounts;
 - Your data is handled according to the respective service provider's terms and privacy policy;
@@ -86,7 +86,7 @@ For questions about this EULA, contact: **zxdong@gmail.com**
 
 ### 4. 同步服务
 
-本 App 允许您使用第三方或自托管服务同步数据，包括 **GitHub Gist、Gitee Gist、自定义同步服务器、WebDAV 服务器以及 sync.html5beta.com**。当您配置并使用任何同步服务时，您确认：
+本 App 允许您使用第三方或自托管服务同步数据，包括 **GitHub Gist、Gitee Gist、自定义同步服务器、WebDAV 服务器以及 sync.electerm.org**。当您配置并使用任何同步服务时，您确认：
 
 - 您对自己凭据和账户下传输、存储的内容承担全部责任；
 - 您的数据根据该等服务商各自的条款与隐私政策处理；
