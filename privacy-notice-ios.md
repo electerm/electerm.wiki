@@ -14,7 +14,7 @@ electerm itself does not collect or host your personal information on its own se
 
 **Third-party LLM services.** When you configure and use a third-party LLM (Large Language Model) service — for example, by entering your own LLM API URL, API key, and selecting or using a third-party LLM provider within electerm — your input content (such as the text, commands, terminal output, or other data you send to the model) will be transmitted to that third-party provider. The third-party LLM provider may collect, store, and use that input content according to their own privacy policy. electerm does not control and is not responsible for how third-party LLM providers handle your data. Please review the privacy policy of the LLM provider you choose, and avoid sending sensitive or confidential information when using third-party LLM features.
 
-**Data deletion.** You may delete your sync data or account at any time as described above, or by contacting us at zxdong@gmail.com.
+**Data deletion.** electerm does not store your personal data on its own servers. You can remove your data at any time by deleting the local app data on your device, or by deleting your synced data directly within the relevant third-party platform (for example GitHub Gist, Gitee Gist, WebDAV, or your custom sync server). For data handled by third-party LLM providers, please manage it within that provider's service. For any privacy questions, contact zxdong@gmail.com.
 
 **Contact.** For privacy inquiries, contact zxdong@gmail.com.
 
@@ -28,6 +28,6 @@ electerm 本身不会在其自有服务器上收集或托管你的个人信息�
 
 **第三方大模型（LLM）服务。** 当你配置并使用第三方大模型服务时——例如，通过在 electerm 中输入自定义的 LLM API 地址、API Key，并选择或使用第三方大模型服务商——你所输入的内容（如发送给模型的文本、命令、终端输出或其他数据）将被传输给该第三方服务商。第三方大模型服务商可能会根据其自身的隐私政策收集、存储并使用这些输入内容。electerm 无法控制，也不对第三方大模型服务商如何处理你的数据负责。请仔细阅读你所选用服务商的隐私政策，并在使用第三方大模型功能时避免发送敏感或机密信息。
 
-**数据删除。** 你可随时按上述方式删除同步数据或账户，或通过 zxdong@gmail.com 联系我们。
+**数据删除。** electerm 不会在其自有服务器上存储你的个人数据。你可随时通过删除设备上的本地 App 数据，或直接在相应的第三方平台（例如 GitHub Gist、Gitee Gist、WebDAV 或自定义同步服务器）中删除你的同步数据来移除个人数据。第三方大模型服务商处理的数据，请在该服务商平台内进行管理。隐私相关问题请联系 zxdong@gmail.com。
 
 **联系方式。** 隐私相关咨询请联系 zxdong@gmail.com。
