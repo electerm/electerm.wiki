@@ -6,7 +6,7 @@
 
 ## English
 
-electerm supports integration with any AI models through an OpenAI-compatible API.
+electerm supports integration with any AI model through multiple LLM API formats — not just OpenAI. It works with the OpenAI Chat Completions API (`/chat/completions`), the OpenAI Responses API (`/responses`), and the Anthropic Messages API (`/messages`). Most OpenAI-compatible providers work out of the box, and providers using the Anthropic protocol are supported as well.
 
 ## Free AI API from ai.electerm.org
 
@@ -66,7 +66,7 @@ For other providers, please refer to their documentation for the correct API URL
 
 ### API Path
 
-The path portion of the API endpoint. The default is `/chat/completions`. The full API URL is the combination of **API URL** + **API Path** (displayed as "Full Url" in the form).
+The path portion of the API endpoint, which also tells electerm which LLM wire format to use. The default is `/chat/completions` (OpenAI Chat Completions). You can also set it to `/responses` (OpenAI Responses API) or `/messages` (Anthropic Messages API). The full API URL is the combination of **API URL** + **API Path** (displayed as "Full Url" in the form).
 
 ### Model
 
@@ -141,7 +141,7 @@ electerm caches AI suggestions locally to reduce redundant API calls. The cache 
 
 ## Notes
 
-- The OpenAI library is used as the backend, which is compatible with many AI providers.
+- electerm's AI backend speaks multiple LLM wire formats (OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages), not only OpenAI. Choose the matching format via the **API Path** (e.g. `/chat/completions`, `/responses`, or `/messages`).
 - Always check your provider's documentation for the most up-to-date information on API URLs and available models.
 - Be mindful of your API usage as it may incur costs depending on your provider and plan.
 
@@ -155,7 +155,7 @@ For more information on specific providers:
 
 # AI 配置指南
 
-electerm 支持通过兼容 OpenAI 的 API 集成各种 AI 模型。本指南将帮助您理解和设置 AI 配置。
+electerm 支持通过多种 LLM API 格式集成各种 AI 模型，而不仅限于 OpenAI。它兼容 OpenAI Chat Completions 接口（`/chat/completions`）、OpenAI Responses 接口（`/responses`）以及 Anthropic Messages 接口（`/messages`）。大多数提供 OpenAI 兼容端点的服务商开箱即用，使用 Anthropic 协议的服务商同样受支持。本指南将帮助您理解和设置 AI 配置。
 
 ## 来自 ai.electerm.org 的免费 AI API
 
@@ -212,7 +212,7 @@ electerm 内置了常用 AI 提供商的预设配置。点击 **Presets** 下拉
 
 ### API 路径
 
-API 链接的路径部分，默认为 `/chat/completions`。完整的 API 地址是 **API 地址** + **API 路径** 的组合（在表单中以 "Full Url" 显示）。
+API 链接的路径部分，同时也告诉 electerm 使用哪种 LLM 通信格式。默认为 `/chat/completions`（OpenAI Chat Completions）。您也可以将其设置为 `/responses`（OpenAI Responses 接口）或 `/messages`（Anthropic Messages 接口）。完整的 API 地址是 **API 地址** + **API 路径** 的组合（在表单中以 "Full Url" 显示）。
 
 ### 模型
 
@@ -287,7 +287,7 @@ electerm 会在本地缓存 AI 建议，以减少重复的 API 调用。缓存�
 
 ## 注意事项
 
-- OpenAI 库被用作后端，它与许多 AI 提供商兼容。
+- electerm 的 AI 后端支持多种 LLM 通信格式（OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages），不限于 OpenAI。可通过 **API 路径** 选择对应格式（如 `/chat/completions`、`/responses` 或 `/messages`）。
 - 始终查看您的提供商的文档，以获取有关 API URL 和可用模型的最新信息。
 - 请注意您的 API 使用情况，因为根据您的提供商和计划，可能会产生费用。
 
