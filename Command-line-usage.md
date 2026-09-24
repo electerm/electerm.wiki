@@ -142,14 +142,14 @@ Example:
 DATA_PATH="/path/to/custom/data-folder" electerm
 ```
 
-By default, if DB_PATH is not set, Electerm will use its default database location.
+By default, if DATA_PATH is not set, Electerm will use its default database location.
 
 ## Using Multiple Environment Variables
 
 You can use multiple environment variables together:
 
 ```bash
-ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DB_PATH="/path/to/custom/database" electerm
+ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DATA_PATH="/path/to/custom/database" electerm
 ```
 
 This command starts Electerm with a custom proxy server and a custom database path.
@@ -292,14 +292,14 @@ ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" electerm
 DATA_PATH="/path/to/custom/data-folder" electerm
 ```
 
-默认情况下，如果 DB_PATH 未设置，Electerm 将使用其默认数据库位置。
+默认情况下，如果 DATA_PATH 未设置，Electerm 将使用其默认数据库位置。
 
 ## 使用多个环境变量
 
 您可以一起使用多个环境变量：
 
 ```bash
-ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DB_PATH="/path/to/custom/database" electerm
+ELECTRON_PROXY_SERVER="http://proxy.example.com:8080" DATA_PATH="/path/to/custom/database" electerm
 ```
 
 此命令使用自定义代理服务器和自定义数据库路径启动 Electerm。
