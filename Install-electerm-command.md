@@ -43,19 +43,12 @@ If none of those directories exists and is writable, electerm creates `~/.local/
 
 Installation is idempotent and safe to repeat. Reinstalling rewrites the entry atomically, so there is never a moment where the command does not exist. electerm only ever replaces an entry it created itself.
 
-### Why macOS gets a script instead of a symlink
+### Why macOS gets a script and not a symlink
 
-This is worth knowing, because a symlink is the obvious thing to try and it **breaks the app**.
+On macOS the entry is a small shell script rather than a symlink. Two reasons, both about starting the app correctly rather than merely finding it:
 
-Electron works out where its Helper processes live from the path of its own executable: it takes the executable path and walks up two levels looking for a `.app` bundle. On macOS, `_NSGetExecutablePath()` returns a symlink *unresolved* — unlike Linux, where `/proc/self/exe` is resolved by the kernel. So a symlink at `/opt/homebrew/bin/electerm` makes Electron look for `/opt/Contents/Frameworks/...`, fail to find the Helper apps, and abort:
-
-```
-FATAL:electron/shell/app/electron_main_delegate_mac.mm:66] Unable to find helper app
-```
-
-A wrapper script that `exec`s the real binary keeps the executable inside the bundle, so the lookup succeeds. This is the same shape VS Code ships (`/usr/local/bin/code` is a script, not a symlink).
-
-The wrapper also clears `ELECTRON_RUN_AS_NODE`, because terminals started from inside another Electron app (an IDE's integrated terminal) export it, and an Electron binary that sees that variable starts a Node runtime instead of the app.
+- **Electron locates its Helper processes from the path of its own executable**, so the command has to launch the binary at its real path inside the app bundle. That is what the `exec` line does. VS Code ships the same shape: `/usr/local/bin/code` is a script, not a symlink.
+- **The script clears `ELECTRON_RUN_AS_NODE`.** Terminals started from inside another Electron app — an IDE's integrated terminal, for instance — export that variable, and an Electron binary that sees it starts a Node runtime instead of the app. Clearing it means `electerm` behaves the same whichever terminal you run it from.
 
 ### Removing it
 
@@ -72,7 +65,7 @@ Click **Uninstall** in the same row. It removes only the entry electerm created.
 
 Useful if you want a system-wide command, or prefer to manage it yourself. The settings button writes exactly this.
 
-**macOS** — the wrapper, at whatever path you choose:
+**macOS** — the script, at whatever path you choose:
 
 ```sh
 sudo tee /usr/local/bin/electerm >/dev/null <<'EOF'
@@ -84,7 +77,7 @@ EOF
 sudo chmod 755 /usr/local/bin/electerm
 ```
 
-Do **not** replace this with a symlink — see "Why macOS gets a script" above.
+Use this script rather than a symlink — see "Why macOS gets a script and not a symlink" above.
 
 **Linux**:
 
@@ -141,17 +134,10 @@ electerm user@example.com     # 打开应用并连接
 
 ### 为什么 macOS 用脚本而不是符号链接
 
-这一点值得了解，因为符号链接是最容易想到的做法，而它**会让应用崩溃**。
+在 macOS 上，这个条目是一个很小的 shell 脚本，而不是符号链接。两个原因，都是为了让应用能被正确启动，而不只是能被找到：
 
-Electron 通过自身可执行文件的路径来推断 Helper 进程的位置：它取可执行文件路径并向上查找两级，寻找 `.app` bundle。在 macOS 上，`_NSGetExecutablePath()` 返回的符号链接**不会被解析** —— 这与 Linux 不同，Linux 的 `/proc/self/exe` 由内核解析。因此在 `/opt/homebrew/bin/electerm` 放一个符号链接，会让 Electron 去查找 `/opt/Contents/Frameworks/...`，找不到 Helper 应用，然后中止：
-
-```
-FATAL:electron/shell/app/electron_main_delegate_mac.mm:66] Unable to find helper app
-```
-
-一个 `exec` 真实二进制文件的包装脚本能让可执行文件保持在 bundle 内部，查找即可成功。VS Code 用的也是同样的形式（`/usr/local/bin/code` 是脚本，不是符号链接）。
-
-包装脚本还会清除 `ELECTRON_RUN_AS_NODE`，因为从其他 Electron 应用（例如 IDE 的集成终端）里启动的终端会导出这个变量，而看到该变量的 Electron 二进制会启动 Node 运行时而不是应用本身。
+- **Electron 通过自身可执行文件的路径来定位 Helper 进程**，所以这条命令必须直接执行 bundle 内部那个真实路径的二进制文件。`exec` 那一行做的事就是这个。VS Code 用的也是同样的形式：`/usr/local/bin/code` 是脚本，不是符号链接。
+- **脚本会清掉 `ELECTRON_RUN_AS_NODE`。** 从其他 Electron 应用里启动的终端——比如 IDE 的集成终端——会导出这个变量，而看到它的 Electron 二进制会启动 Node 运行时而不是应用本身。清掉它，意味着无论你从哪个终端运行 `electerm`，行为都一致。
 
 ### 移除它
 
@@ -168,7 +154,7 @@ FATAL:electron/shell/app/electron_main_delegate_mac.mm:66] Unable to find helper
 
 如果你想安装到系统级，或者偏好自己管理，可以参考下面的做法。设置里的按钮写的就是这些内容。
 
-**macOS** —— 包装脚本，路径随意：
+**macOS** —— 脚本，路径随意：
 
 ```sh
 sudo tee /usr/local/bin/electerm >/dev/null <<'EOF'
@@ -180,7 +166,7 @@ EOF
 sudo chmod 755 /usr/local/bin/electerm
 ```
 
-**不要**把它换成符号链接 —— 原因见上面「为什么 macOS 用脚本而不是符号链接」。
+请使用这个脚本而不是符号链接 —— 原因见上面「为什么 macOS 用脚本而不是符号链接」。
 
 **Linux**：
 
