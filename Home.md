@@ -10,3 +10,9 @@ This page contains links to all available wiki pages. Click on any link below to
 
 - [Electerm Homepage](https://electerm.html5beta.com)
 - [Video Guides](https://electerm.html5beta.com/videos)
+
+## Widgets / 小组件
+
+- [User widget guide](User-widget-guide) — build, import and ship your own widget / 用户自定义 widget 指南
+- [MCP Widget Usage Guide](MCP-Widget-Usage-Guide) — drive electerm from an AI assistant
+- [Examples: electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)
