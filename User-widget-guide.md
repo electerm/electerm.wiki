@@ -14,8 +14,8 @@ and it is gone.
 This page is the reference. Working examples live in
 **[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)**.
 
-> **Availability**: user widgets ship after electerm v5.6.x. Until a release contains them, run
-> electerm from source: `npm i --legacy-peer-deps && npm run b && npm run t`.
+> **Availability**: user widgets shipped in electerm v5.6.10; importing a widget straight from a git
+> repository needs **v5.8.0** or newer. Older builds can still import a folder you already have.
 
 ### 1. Two kinds of widget
 
@@ -37,11 +37,48 @@ overrides it). Widgets sit in a `widgets/` subfolder.
 
 ### 2. Import, update, remove
 
-**Import** — in the Widgets panel, the button on its own row above the search box, or the `?` icon
-next to it for this page. Pick any folder that contains a `package.json`; electerm copies the whole
-folder (including `node_modules`) into `<data dir>/widgets/<id>/`.
+The import button sits on its own row above the search box (the `?` icon next to it opens this page).
+It takes either a **repository** or a **folder**.
 
-Copy, not link:
+#### From a repository
+
+Paste what you would paste into a browser:
+
+| You paste | What is installed |
+| --- | --- |
+| `owner/repo` | GitHub, default branch |
+| `https://github.com/owner/repo` | the repository page |
+| `https://github.com/owner/repo/tree/main/widgets/foo` | the folder `widgets/foo` of that ref |
+| `owner/repo#dev` | another branch or tag |
+| `owner/repo/sub/folder` | a folder path after the repository name |
+| `https://atomgit.com/owner/repo` | AtomGit |
+
+`owner/repo` without a host is GitHub. Other hosts have to be a full link — one of `github.com` and
+`atomgit.com`, nothing else.
+
+How the download works, because it explains the failure messages:
+
+- **github.com** serves an anonymous source archive from `codeload`, so a widget is one request.
+- **atomgit.com** has no anonymous archive endpoint, so its contents API is walked file by file, three
+  at a time, with caps of **800 files / 32MB** and one retry on 429/5xx. A pasted link to a huge
+  repository stops with a message instead of filling the temp folder.
+- **The manifest picks the folder, not the name.** The repository is scanned at most three levels deep
+  for a `package.json` with an `electerm` object; the shallowest match wins. A repository holding two
+  widgets is refused, and the message lists both paths — paste the folder link instead.
+- **It is still a copy.** Download to a temp folder, validate, copy into `<data dir>/widgets/<id>/`,
+  delete the temp folder. The overwrite prompt is the same as for a folder, and confirming re-downloads,
+  which is also how you pick up a newer version.
+
+**There is no `npm install` anywhere in that flow.** A widget that needs a dependency must ship it in
+`node_modules/` in the repository — that is why the example widgets commit theirs. A repository without
+it installs fine and then fails at load with `Cannot find module '<name>'`.
+
+#### From a folder
+
+Pick any folder that contains a `package.json`; electerm copies the whole folder (including
+`node_modules`) into `<data dir>/widgets/<id>/`.
+
+Either way, copy and not link:
 
 - editing your source folder afterwards does **not** change the installed widget — re-import and
   confirm the overwrite
@@ -291,19 +328,25 @@ What the host does enforce:
 
 ### 9. Examples
 
-[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples) — five
-working widgets, each with a bilingual README:
+Five working widgets, one repository each, every one importable by name — each has a bilingual README:
 
-| Folder | Shape | What it shows |
+| Repository | Shape | What it shows |
 | --- | --- | --- |
-| `rename-files` | config | a destructive action done safely: preview, then a row button applies it |
-| `static-server` | instance | form + start/stop + `serverInfo` + access log |
-| `ftp-server` | instance | the same contract with a vendored dependency |
-| `passbolt-search` | config | a real OpenPGP + JWT client behind a five-field form |
-| `docker-cockpit` | own UI | polling, a log pane, confirmations — what a form cannot express |
+| `electerm/electerm-widget-rename-files` | config | a destructive action done safely: preview, then a row button applies it |
+| `electerm/electerm-widget-static-server` | instance | form + start/stop + `serverInfo` + access log |
+| `electerm/electerm-widget-ftp-server` | instance | the same contract with a vendored dependency |
+| `electerm/electerm-widget-passbolt-search` | config | a real OpenPGP + JWT client behind a five-field form |
+| `electerm/electerm-widget-docker-cockpit` | own UI | polling, a log pane, confirmations — what a form cannot express |
 
-Clone it, run `./install-deps.sh`, import a folder. `passbolt-search/TESTING.md` walks a real account
-through the whole flow, and `node scripts/passbolt-mock-and-run.js` proves the client logic offline.
+Paste any of them into **Import** (`electerm/electerm-widget-rename-files`), or clone the repository
+and import the folder if you want to edit it. They are indexed in
+[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples).
+
+The two that carry dependencies commit `node_modules/` for exactly the reason above, which is also why
+`electerm-widget-static-server` clones at ~4MB and `electerm-widget-passbolt-search` at ~16MB.
+`passbolt-search/TESTING.md` walks a real account through the whole flow, `node
+scripts/passbolt-mock-and-run.js` proves the client logic offline, and `scripts/` can bring up a
+throwaway Passbolt server in docker.
 
 ### 10. Ten-minute first widget
 
@@ -361,6 +404,12 @@ installed folder name, so keep `electerm.id` and the folder name identical (`hel
 | `Unknown widget host method` | the UI called a bridge method that does not exist |
 | Own UI is blank | check the console: a thrown error in the first script, or a wrong `ui` path |
 | Widget "runs" but nothing happens | `type: "frontend"` without `ui` is config mode — do not expect `widgetRun` to be called on open |
+| `cannot import from gitee.com: only github.com and atomgit.com are supported` | only those two hosts are known; a mirror link is not one of them |
+| `... holds 2 widgets (a, b/c); import the one you want by its folder` | the repository is a monorepo of widgets — paste the folder link |
+| `... has more than 800 files` / `is larger than 32MB` | the AtomGit walk hit its budget: the link is a whole project, not a widget |
+| `the host is rate limiting anonymous downloads` | AtomGit 429 — wait a minute and retry |
+| `it does not look like an electerm widget` / `has no package.json` | the repository (or the folder you pointed at) holds no manifest |
+| `Cannot find module 'express'` right after importing from a URL | that repository does not commit `node_modules`, and import never runs `npm install` |
 
 ### 12. Limits worth knowing
 
@@ -378,6 +427,9 @@ installed folder name, so keep `electerm.id` and the folder name identical (`hel
   overwrite.
 - **Version coupling is on you.** A widget can assume whatever node/Electron version the app ships,
   but nothing else.
+- **Dependencies ship inside the widget.** Import copies files and never installs anything, so a
+  published widget carries its own `node_modules`. There is no lockfile resolution, no registry access,
+  and no way to declare a dependency and have the host fetch it.
 
 ---
 
@@ -390,8 +442,8 @@ installed folder name, so keep `electerm.id` and the folder name identical (`hel
 这一页是接口参考。可运行的例子在
 **[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)**。
 
-> **可用版本**：用户 widget 在 electerm v5.6.x 之后加入。在正式版包含它之前，从源码跑：
-> `npm i --legacy-peer-deps && npm run b && npm run t`。
+> **可用版本**：用户 widget 从 electerm v5.6.10 起提供；直接从 git 仓库导入需要 **v5.8.0** 或更新
+> 版本。更旧的版本仍然可以导入你本地已有的文件夹。
 
 ### 1. 两种 widget
 
@@ -412,10 +464,45 @@ widget 放在里面的 `widgets/` 子目录。
 
 ### 2. 导入、更新、删除
 
-**导入** —— Widgets 面板里搜索框上方那一行按钮，旁边的 `?` 图标就是本页。选一个含 `package.json`
-的文件夹；electerm 会把整个文件夹（含 `node_modules`）复制到 `<data dir>/widgets/<id>/`。
+导入按钮在搜索框上方那一行（旁边的 `?` 图标就是本页）。它可以接一个**仓库地址**，也可以接一个
+**本地文件夹**。
 
-是**复制**不是链接：
+#### 从仓库导入
+
+粘你本来会粘进浏览器的那种地址：
+
+| 粘贴 | 装的是什么 |
+| --- | --- |
+| `owner/repo` | GitHub，默认分支 |
+| `https://github.com/owner/repo` | 仓库页面链接 |
+| `https://github.com/owner/repo/tree/main/widgets/foo` | 该 ref 下的 `widgets/foo` 目录 |
+| `owner/repo#dev` | 别的分支或标签 |
+| `owner/repo/sub/folder` | 仓库名后面的目录路径 |
+| `https://atomgit.com/owner/repo` | AtomGit |
+
+不带域名的 `owner/repo` 一律当 GitHub。其它域名必须写完整链接，而且只有 `github.com` 和
+`atomgit.com` 两个。
+
+下载方式值得说清，因为报错都是从这儿来的：
+
+- **github.com** 提供匿名源码包（`codeload`），所以一个 widget 就是一次请求
+- **atomgit.com** 没有匿名源码包接口，只能走 contents API 逐个文件拿，一次 3 个，上限
+  **800 个文件 / 32MB**，遇到 429/5xx 重试一次。粘了个大仓库进来会直接报错停下，不会把临时目录塞满
+- **选哪个目录由清单决定，不由目录名决定。** 最多往下找三层，找带 `electerm` 字段的
+  `package.json`，最浅的那个赢。一个仓库里有两个 widget 会被拒绝，报错里列出两个路径 —— 改成粘目录
+  链接
+- **仍然是复制。** 下载到临时目录 → 校验 → 复制到 `<data dir>/widgets/<id>/` → 删临时目录。覆盖确认
+  和文件夹导入一样，确认就是重新下载一遍，这也是更新到新版本的方式
+
+**这个流程里没有 `npm install`。** 需要依赖的 widget 必须把 `node_modules/` 提交进仓库 —— 示例
+widget 就是这么做的。没提交的仓库能装上，但加载时会 `Cannot find module '<name>'`。
+
+#### 从文件夹导入
+
+选一个含 `package.json` 的文件夹；electerm 会把整个文件夹（含 `node_modules`）复制到
+`<data dir>/widgets/<id>/`。
+
+不管哪种来源，都是**复制**不是链接：
 
 - 之后改源文件夹**不会**影响已安装的那份 —— 重新导入并确认覆盖
 - 复制时唯一跳过的是 `.git` 目录
@@ -655,19 +742,24 @@ iframe 的 sandbox 是 `allow-scripts allow-same-origin allow-forms allow-modals
 
 ### 9. 例子
 
-[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples) —— 五个
-能真正用的 widget，每个都有中英双语 README：
+五个能真正用的 widget，一个仓库一个，都能直接按名字导入 —— 每个都有中英双语 README：
 
-| 目录 | 形态 | 说明了什么 |
+| 仓库 | 形态 | 说明了什么 |
 | --- | --- | --- |
-| `rename-files` | config | 破坏性操作怎么做安全：先预览，行按钮才真改 |
-| `static-server` | instance | 表单 + 启停 + `serverInfo` + 访问日志 |
-| `ftp-server` | instance | 同一个契约，依赖 vendor 进来 |
-| `passbolt-search` | config | 完整的 OpenPGP + JWT 客户端藏在五个字段后面 |
-| `docker-cockpit` | 自带 UI | 轮询、日志面板、确认框 —— 表单表达不了的部分 |
+| `electerm/electerm-widget-rename-files` | config | 破坏性操作怎么做安全：先预览，行按钮才真改 |
+| `electerm/electerm-widget-static-server` | instance | 表单 + 启停 + `serverInfo` + 访问日志 |
+| `electerm/electerm-widget-ftp-server` | instance | 同一个契约，依赖 vendor 进来 |
+| `electerm/electerm-widget-passbolt-search` | config | 完整的 OpenPGP + JWT 客户端藏在五个字段后面 |
+| `electerm/electerm-widget-docker-cockpit` | 自带 UI | 轮询、日志面板、确认框 —— 表单表达不了的部分 |
 
-clone 下来跑 `./install-deps.sh`，然后导入其中一个文件夹。`passbolt-search/TESTING.md` 有真实账号的
-完整验证流程，`node scripts/passbolt-mock-and-run.js` 可以离线证明客户端逻辑。
+把 `electerm/electerm-widget-rename-files` 这样的名字粘进 **Import** 就行；想改代码就 clone 仓库再
+导入文件夹。索引在
+[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)。
+
+带依赖的那两个把 `node_modules/` 提交进仓库，原因就是上面那条，所以
+`electerm-widget-static-server` clone 下来约 4MB、`electerm-widget-passbolt-search` 约 16MB。
+`passbolt-search/TESTING.md` 有真实账号的完整验证流程，`node scripts/passbolt-mock-and-run.js` 可以
+离线证明客户端逻辑，`scripts/` 还能用 docker 起一台一次性的 Passbolt 服务器。
 
 ### 10. 十分钟写出第一个 widget
 
@@ -725,6 +817,12 @@ module.exports = {
 | `Unknown widget host method` | UI 调了不存在的 bridge 方法 |
 | 自带 UI 一片空白 | 看控制台：第一个脚本抛错，或者 `ui` 路径写错 |
 | 提示「跑起来了」但什么都没发生 | 没有 `ui` 的 `frontend` 就是 config 模式，别指望打开时调 `widgetRun` |
+| `cannot import from gitee.com: only github.com and atomgit.com are supported` | 只认这两个域名，镜像链接不算 |
+| `... holds 2 widgets (a, b/c); import the one you want by its folder` | 这个仓库是一个装多个 widget 的 monorepo —— 改成粘目录链接 |
+| `... has more than 800 files` / `is larger than 32MB` | AtomGit 那条路径超预算了：链接指的是整个项目，不是一个 widget |
+| `the host is rate limiting anonymous downloads` | AtomGit 429，等一分钟再试 |
+| `it does not look like an electerm widget` / `has no package.json` | 这个仓库（或你指的那个目录）里没有清单 |
+| 从 URL 导入后立刻 `Cannot find module 'express'` | 那个仓库没提交 `node_modules`，而导入过程永远不会跑 `npm install` |
 
 ### 12. 需要知道的限制
 
@@ -737,3 +835,5 @@ module.exports = {
 - **没有推送事件。** bridge 是请求/响应，实时视图要轮询。
 - **导入即复制。** 没有热更新，也没有符号链接的开发模式：改完重新导入、确认覆盖。
 - **版本耦合自负。** widget 可以假设应用自带的 node/Electron 版本，除此之外没有别的保证。
+- **依赖要跟着 widget 走。** 导入只复制文件、从不安装任何东西，所以发布出去的 widget 自带
+  `node_modules`。没有 lockfile 解析、没有 registry 访问，也没法声明一个依赖让宿主去装。
