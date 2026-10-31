@@ -328,25 +328,29 @@ What the host does enforce:
 
 ### 9. Examples
 
-Five working widgets, one repository each, every one importable by name — each has a bilingual README:
+Six working widgets, one repository each, every one importable by name — each has a bilingual README:
 
 | Repository | Shape | What it shows |
 | --- | --- | --- |
-| `electerm/electerm-widget-rename-files` | config | a destructive action done safely: preview, then a row button applies it |
-| `electerm/electerm-widget-static-server` | instance | form + start/stop + `serverInfo` + access log |
-| `electerm/electerm-widget-ftp-server` | instance | the same contract with a vendored dependency |
-| `electerm/electerm-widget-passbolt-search` | config | a real OpenPGP + JWT client behind a five-field form |
-| `electerm/electerm-widget-docker-cockpit` | own UI | polling, a log pane, confirmations — what a form cannot express |
+| [`electerm-widget-rename-files`](https://github.com/electerm/electerm-widget-rename-files) | config | a destructive action done safely: preview, then a row button applies it |
+| [`electerm-widget-static-server`](https://github.com/electerm/electerm-widget-static-server) | instance | form + start/stop + `serverInfo` + access log |
+| [`electerm-widget-ftp-server`](https://github.com/electerm/electerm-widget-ftp-server) | instance | the same contract with a vendored dependency |
+| [`electerm-widget-tftp`](https://github.com/electerm/electerm-widget-tftp) | instance | a protocol server with no dependency at all: retransmission, a socket per transfer |
+| [`electerm-widget-passbolt-search`](https://github.com/electerm/electerm-widget-passbolt-search) | config | a real OpenPGP + JWT client behind a five-field form |
+| [`electerm-widget-docker-cockpit`](https://github.com/electerm/electerm-widget-docker-cockpit) | own UI | polling, a log pane, confirmations — what a form cannot express |
 
 Paste any of them into **Import** (`electerm/electerm-widget-rename-files`), or clone the repository
-and import the folder if you want to edit it. They are indexed in
-[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples).
+and import the folder if you want to edit it. All six are indexed in
+[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples) — check that
+page first, it is where a new widget appears.
 
-The two that carry dependencies commit `node_modules/` for exactly the reason above, which is also why
-`electerm-widget-static-server` clones at ~4MB and `electerm-widget-passbolt-search` at ~16MB.
-`passbolt-search/TESTING.md` walks a real account through the whole flow, `node
-scripts/passbolt-mock-and-run.js` proves the client logic offline, and `scripts/` can bring up a
-throwaway Passbolt server in docker.
+Three of them carry dependencies and commit `node_modules/` for exactly the reason above, which is
+why `electerm-widget-static-server` clones at ~4MB, `electerm-widget-ftp-server` at ~1MB and
+`electerm-widget-passbolt-search` at ~16MB. `electerm-widget-tftp` is the other extreme — no
+dependency at all, ~350KB — and the easiest of the six to read end to end, since there is no
+`node_modules` in the way. `passbolt-search/TESTING.md` walks a real account through the whole flow,
+`node scripts/passbolt-mock-and-run.js` proves the client logic offline, and `scripts/` can bring up
+a throwaway Passbolt server in docker.
 
 ### 10. Ten-minute first widget
 
@@ -742,24 +746,29 @@ iframe 的 sandbox 是 `allow-scripts allow-same-origin allow-forms allow-modals
 
 ### 9. 例子
 
-五个能真正用的 widget，一个仓库一个，都能直接按名字导入 —— 每个都有中英双语 README：
+六个能真正用的 widget，一个仓库一个，都能直接按名字导入 —— 每个都有中英双语 README：
 
 | 仓库 | 形态 | 说明了什么 |
 | --- | --- | --- |
-| `electerm/electerm-widget-rename-files` | config | 破坏性操作怎么做安全：先预览，行按钮才真改 |
-| `electerm/electerm-widget-static-server` | instance | 表单 + 启停 + `serverInfo` + 访问日志 |
-| `electerm/electerm-widget-ftp-server` | instance | 同一个契约，依赖 vendor 进来 |
-| `electerm/electerm-widget-passbolt-search` | config | 完整的 OpenPGP + JWT 客户端藏在五个字段后面 |
-| `electerm/electerm-widget-docker-cockpit` | 自带 UI | 轮询、日志面板、确认框 —— 表单表达不了的部分 |
+| [`electerm-widget-rename-files`](https://github.com/electerm/electerm-widget-rename-files) | config | 破坏性操作怎么做安全：先预览，行按钮才真改 |
+| [`electerm-widget-static-server`](https://github.com/electerm/electerm-widget-static-server) | instance | 表单 + 启停 + `serverInfo` + 访问日志 |
+| [`electerm-widget-ftp-server`](https://github.com/electerm/electerm-widget-ftp-server) | instance | 同一个契约，依赖 vendor 进来 |
+| [`electerm-widget-tftp`](https://github.com/electerm/electerm-widget-tftp) | instance | 一个零依赖的协议服务端：超时重传，每次传输一个 socket |
+| [`electerm-widget-passbolt-search`](https://github.com/electerm/electerm-widget-passbolt-search) | config | 完整的 OpenPGP + JWT 客户端藏在五个字段后面 |
+| [`electerm-widget-docker-cockpit`](https://github.com/electerm/electerm-widget-docker-cockpit) | 自带 UI | 轮询、日志面板、确认框 —— 表单表达不了的部分 |
 
 把 `electerm/electerm-widget-rename-files` 这样的名字粘进 **Import** 就行；想改代码就 clone 仓库再
-导入文件夹。索引在
-[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)。
+导入文件夹。六个都索引在
+[electerm/electerm-widget-examples](https://github.com/electerm/electerm-widget-examples)，新 widget
+先出现在那里。
 
-带依赖的那两个把 `node_modules/` 提交进仓库，原因就是上面那条，所以
-`electerm-widget-static-server` clone 下来约 4MB、`electerm-widget-passbolt-search` 约 16MB。
-`passbolt-search/TESTING.md` 有真实账号的完整验证流程，`node scripts/passbolt-mock-and-run.js` 可以
-离线证明客户端逻辑，`scripts/` 还能用 docker 起一台一次性的 Passbolt 服务器。
+带依赖的那三个把 `node_modules/` 提交进仓库，原因就是上面那条，所以
+`electerm-widget-static-server` clone 下来约 4MB、`electerm-widget-ftp-server` 约 1MB、
+`electerm-widget-passbolt-search` 约 16MB。`electerm-widget-tftp` 是另一个极端 —— 一个依赖都没有，
+约 350KB —— 也是六个里最容易从头读到尾的，路上没有 `node_modules` 挡着。
+`passbolt-search/TESTING.md` 有真实账号的完整验证流程，
+`node scripts/passbolt-mock-and-run.js` 可以离线证明客户端逻辑，`scripts/` 还能用 docker 起一台
+一次性的 Passbolt 服务器。
 
 ### 10. 十分钟写出第一个 widget
 
