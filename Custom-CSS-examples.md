@@ -2,14 +2,18 @@
 
 ## How to apply these(如何应用这些样式)
 
-Paste the CSS into the [Custom CSS widget](https://github.com/electerm/electerm-widget-custom-css): **Settings → Widgets → Import**, then `electerm/electerm-widget-custom-css`. Its preset dropdown lists every example on this page, and the CSS box takes your own rules; with *Apply on launch* on, the stylesheet is re-applied at every start.
+Paste the CSS into **Settings → Common → Custom CSS**(设置 → 通用 → 自定义 CSS). That is the app's own box: it is applied live, it follows your account sync, and it is the last stylesheet in the window, so a rule there wins over the app's own CSS.
 
-(把 CSS 贴进 [Custom CSS 插件](https://github.com/electerm/electerm-widget-custom-css)：**设置 → 插件 → 导入**，然后 `electerm/electerm-widget-custom-css`。它的预设下拉里已经有本页所有示例，CSS 输入框可以写自己的规则；打开 *Apply on launch* 后每次启动都会自动重新应用。)
+(把 CSS 贴进 **设置 → 通用 → 自定义 CSS**。这是应用自带的输入框：即时生效，跟随账号同步，而且是窗口里最后一张样式表，所以里面的规则会盖过应用自己的 CSS。)
+
+Want these as one-click presets instead of copy-paste? The standalone [Custom CSS widget](https://github.com/electerm/electerm-widget-custom-css) lists every example on this page in a dropdown, takes a `.css` file, and re-applies itself at every launch — **Settings → Widgets → Import**, then `electerm/electerm-widget-custom-css`. It keeps its own stylesheet and does not touch the setting above; if the same rule is in both, the setting wins, so keep a rule in one place.
+
+(想直接点选预设、不用复制粘贴，可以装独立的 [Custom CSS 插件](https://github.com/electerm/electerm-widget-custom-css)：本页每个示例都在它的预设下拉里，还能直接读一个 `.css` 文件，并且每次启动自动重新应用——**设置 → 插件 → 导入**，然后 `electerm/electerm-widget-custom-css`。它维护自己的样式表，不会改动上面那个设置；同一条规则两边都写的话，内置设置赢，所以一条规则只放一处。)
 
 Two things to know before you paste(贴之前要知道两点):
 
-- The stylesheet applies to the whole window, so a rule that hides the widgets panel hides the button that would undo it. Recovery: quit electerm and delete `<data dir>/widgets/custom-css/`(样式作用于整个窗口，把插件面板藏起来的规则会连撤销它的按钮一起藏起来；恢复办法：退出 electerm，删掉 `<data dir>/widgets/custom-css/`)
-- `@import` rules are stripped before the CSS is applied(应用前会剥掉 `@import`) — a stylesheet applied this way must not fetch anything.
+- The stylesheet applies to the whole window, so a rule that hides the widgets panel hides the button that would undo it. Recovery: quit electerm and clear the box in the config file, or delete `<data dir>/widgets/custom-css/` if you used the widget(样式作用于整个窗口，把插件面板藏起来的规则会连撤销它的按钮一起藏起来；恢复办法：退出 electerm，去配置文件里清空这个输入框，用插件的话删掉 `<data dir>/widgets/custom-css/`)
+- `@import` is neutralised(`@import` 会被处理掉) — a stylesheet applied this way must not fetch anything.
 
 To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是封面模式。)
 
