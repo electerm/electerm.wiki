@@ -2,17 +2,29 @@
 
 ## How to apply these(如何应用这些样式)
 
-Paste the CSS into **Settings → Common → Custom CSS**(设置 → 通用 → 自定义 CSS). That is the app's own box: it is applied live, it follows your account sync, and it is the last stylesheet in the window, so a rule there wins over the app's own CSS.
+Two ways, same CSS(两种方式，同一份 CSS):
 
-(把 CSS 贴进 **设置 → 通用 → 自定义 CSS**。这是应用自带的输入框：即时生效，跟随账号同步，而且是窗口里最后一张样式表，所以里面的规则会盖过应用自己的 CSS。)
+1. **Paste it into Settings → Common → Custom CSS**(贴进 **设置 → 通用 → 自定义 CSS**). That is the app's own box: applied live, follows your account sync, and it is the last stylesheet in the window, so a rule there wins over the app's own CSS.
+   (这是应用自带的输入框：即时生效，跟随账号同步，而且是窗口里最后一张样式表，所以里面的规则会盖过应用自己的 CSS。)
+2. **Install the widget for the example you want**(装对应示例的插件). Each example below has one, so it is a named thing in the widget list instead of a snippet to maintain — **Settings → Widgets → Import**, then the repository name from the table.
 
-Want these as one-click presets instead of copy-paste? The standalone [Custom CSS widget](https://github.com/electerm/electerm-widget-custom-css) lists every example on this page in a dropdown, takes a `.css` file, and re-applies itself at every launch — **Settings → Widgets → Import**, then `electerm/electerm-widget-custom-css`. It keeps its own stylesheet and does not touch the setting above; if the same rule is in both, the setting wins, so keep a rule in one place.
+   (下面每个示例都有一个对应插件，装完在插件列表里就是一个有名字的东西，不用自己维护一段 CSS——**设置 → 插件 → 导入**，粘贴表格里的仓库名。)
 
-(想直接点选预设、不用复制粘贴，可以装独立的 [Custom CSS 插件](https://github.com/electerm/electerm-widget-custom-css)：本页每个示例都在它的预设下拉里，还能直接读一个 `.css` 文件，并且每次启动自动重新应用——**设置 → 插件 → 导入**，然后 `electerm/electerm-widget-custom-css`。它维护自己的样式表，不会改动上面那个设置；同一条规则两边都写的话，内置设置赢，所以一条规则只放一处。)
+| Example(示例) | Widget(插件) |
+| --- | --- |
+| Terminal background image: stretch to 100% | `electerm/electerm-widget-terminal-bg-stretch` |
+| Hide the local pane in the SFTP panel | `electerm/electerm-widget-hide-sftp-local` |
+| Swap the local and remote SFTP panes | `electerm/electerm-widget-swap-sftp-panes` |
+| Hide the AI suggestion menu | `electerm/electerm-widget-hide-ai-suggestions` |
+| Always stack terminal above SFTP in split view | `electerm/electerm-widget-split-view-stack` |
+
+Each widget ships the snippet below as its own `style.css`, applied to the window, and can re-apply itself at every launch. They are standalone: they do not read or write the Custom CSS setting above, so a rule that is in both places is won by the setting — keep a rule in one place.
+
+(每个插件的 `style.css` 就是下面的示例原文，应用到窗口上，并且可以设置成每次启动自动重新应用。它们是独立的：不会读写上面那个自定义 CSS 设置，所以同一条规则两边都写时内置设置赢——一条规则只放一处。)
 
 Two things to know before you paste(贴之前要知道两点):
 
-- The stylesheet applies to the whole window, so a rule that hides the widgets panel hides the button that would undo it. Recovery: quit electerm and clear the box in the config file, or delete `<data dir>/widgets/custom-css/` if you used the widget(样式作用于整个窗口，把插件面板藏起来的规则会连撤销它的按钮一起藏起来；恢复办法：退出 electerm，去配置文件里清空这个输入框，用插件的话删掉 `<data dir>/widgets/custom-css/`)
+- The stylesheet applies to the whole window, so a rule that hides the widgets panel hides the button that would undo it. Recovery: quit electerm and clear the box in the config file, or delete `<data dir>/widgets/<widget id>/` if you used a widget(样式作用于整个窗口，把插件面板藏起来的规则会连撤销它的按钮一起藏起来；恢复办法：退出 electerm，去配置文件里清空这个输入框，用插件的话删掉 `<data dir>/widgets/<插件 id>/`)
 - `@import` is neutralised(`@import` 会被处理掉) — a stylesheet applied this way must not fetch anything.
 
 To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是封面模式。)
