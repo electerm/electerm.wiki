@@ -1,5 +1,16 @@
 # Custom CSS examples(自定义CSS样例)
 
+## How to apply these(如何应用这些样式)
+
+Paste the CSS into the [Custom CSS widget](https://github.com/electerm/electerm-widget-custom-css): **Settings → Widgets → Import**, then `electerm/electerm-widget-custom-css`. Its preset dropdown lists every example on this page, and the CSS box takes your own rules; with *Apply on launch* on, the stylesheet is re-applied at every start.
+
+(把 CSS 贴进 [Custom CSS 插件](https://github.com/electerm/electerm-widget-custom-css)：**设置 → 插件 → 导入**，然后 `electerm/electerm-widget-custom-css`。它的预设下拉里已经有本页所有示例，CSS 输入框可以写自己的规则；打开 *Apply on launch* 后每次启动都会自动重新应用。)
+
+Two things to know before you paste(贴之前要知道两点):
+
+- The stylesheet applies to the whole window, so a rule that hides the widgets panel hides the button that would undo it. Recovery: quit electerm and delete `<data dir>/widgets/custom-css/`(样式作用于整个窗口，把插件面板藏起来的规则会连撤销它的按钮一起藏起来；恢复办法：退出 electerm，删掉 `<data dir>/widgets/custom-css/`)
+- `@import` rules are stripped before the CSS is applied(应用前会剥掉 `@import`) — a stylesheet applied this way must not fetch anything.
+
 To set terminal background image stretch to 100% instead of cover mode(将终端背景图片设置为拉伸至100%，而不是封面模式。)
 
 ```css
