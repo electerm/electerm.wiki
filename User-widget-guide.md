@@ -17,12 +17,6 @@ This page is the reference. Working examples live in
 > **Availability.** User widgets shipped in electerm v5.6.10; importing straight from a git repository
 > needs **v5.8.0**; the widget api described here — `require('@electerm/widget-api')`, the require
 > guard and `electerm.styles` — needs **v5.12.0** or newer.
->
-> **Not backward compatible.** The old contract is gone: a widget may no longer `require('electron')`,
-> and there is no compatibility shim. A widget written against `webContents.insertCSS`,
-> `webContents.executeJavaScript`, `safeStorage`, `shell` or `session` has to be ported — the mapping
-> is in §13. Every widget in the examples repository and in
-> [widgets.electerm.org](https://widgets.electerm.org) already is.
 
 ### 1. Two kinds of widget
 
@@ -211,7 +205,7 @@ Declarative widgets are ordinary `instance` widgets otherwise: they have a runni
 The `autoRun` **config** named in `configs` above is the switch that puts them in the auto-run list;
 `electerm.autoRun: true` in the manifest does the same for widgets that have no form.
 
-Two hooks make pure css enough for things that used to need a script:
+Two hooks make pure css enough for what would otherwise need a script:
 
 - **`styles` is the running instance's css.** No `<style>` survives a stopped widget or an app that was
   closed and reopened with the widget not running, so a stale theme cannot outlive the thing that
@@ -332,6 +326,9 @@ module.exports = {
 - `singleInstance: true` refuses a second concurrent instance
 - **auto-run**: declare a boolean config named `autoRun`, or `electerm.autoRun: true` in the manifest;
   the instance is started after `start()` resolves and on every app launch
+- **Run / Stop / delete**: Stop is just that — the widget stays in the auto-run list and comes back on
+  the next launch. The ✕ on a row of **Running instances** is a delete: it stops the instance and
+  drops the widget from the auto-run list, so a reload does not bring it back
 
 **`ctx` versus `api`** — both reach the same two streams, `ctx` only inside `widgetRun`, `api` anywhere
 in the module:
@@ -604,25 +601,7 @@ module.exports = {
 Re-import (confirm the overwrite), open the widget, type a name, press **Run**. The id must match the
 installed folder name, so keep `electerm.id` and the folder name identical.
 
-### 13. Migrating a widget written against the old contract
-
-| Old | Now |
-| --- | --- |
-| `require('electron').webContents.insertCSS(css)` | `api.css.apply(css)`, or `electerm.styles` |
-| `webContents.executeJavaScript` to toggle a style | the plain-CSS hook `:root[data-terminal-background="default"]` |
-| `new Notification(...).show()` | `api.notify({ title, message })` |
-| `safeStorage.isEncryptionAvailable/encryptString/decryptString` | `api.secret.available/encrypt/decrypt` (base64 strings) |
-| `shell.openExternal(url)` | `api.openExternal(url)` |
-| `session.defaultSession.resolveProxy(url)` | `api.net.resolveProxy(url)` |
-| `clipboard.readText/writeText` | `api.clipboard.read/write` |
-| `dialog.showOpenDialog/showSaveDialog` | `api.dialog.open/save` |
-| `did-finish-load` re-insertion loops | none: the renderer rebuilds the tag from the running instance |
-| `window.electerm` in a widget UI | unchanged |
-
-Add `api.isWebApp` or `api.capabilities` checks only where a capability really is optional; a widget
-that needs a native feature should check and say so, not fail with a stack trace.
-
-### 14. Troubleshooting
+### 13. Troubleshooting
 
 | What you see | Cause |
 | --- | --- |
@@ -632,7 +611,7 @@ that needs a native feature should check and say so, not fail with a stack trace
 | `style file must stay inside the widget folder` / `cannot read style.css` | `electerm.styles` names a path outside the folder or a file that is missing |
 | `package.json is not valid JSON` | a trailing comma, or a comment |
 | `not a folder` / `no widget package.json` | you picked a parent folder or a file |
-| `widget <id> may not require 'electron'` | the widget predates this api — port it (§13) |
+| `widget <id> may not require 'electron'` | the widget requires `electron` directly — use `@electerm/widget-api` instead |
 | `widget <id> may not require '../lib/x': it resolves outside the widget folder` | the widget reached for app internals; it must use `@electerm/widget-api` |
 | `widget api dialog.open is not available in the web app; …` | the host cannot do it — check `api.capabilities` and use the UI-side call |
 | `widget <id> is not running, so it has no stylesheet to change` | `api.css.apply` from a config-mode action or after stop; make it an `instance` widget, or declare `styles` |
@@ -648,7 +627,7 @@ that needs a native feature should check and say so, not fail with a stack trace
 | `the host is rate limiting anonymous downloads` | AtomGit 429 — wait a minute and retry |
 | `Cannot find module 'express'` right after importing from a URL | that repository does not commit `node_modules`, and import never runs `npm install` |
 
-### 15. Limits worth knowing
+### 14. Limits worth knowing
 
 - **No app internals, and no free `require`.** Node built-ins and the widget's own files (including its
   own `node_modules`) only; `electron` and every path outside the folder are refused. The built-in MCP
@@ -689,11 +668,6 @@ that needs a native feature should check and say so, not fail with a stack trace
 > **可用版本**：用户 widget 从 electerm v5.6.10 起提供；直接从 git 仓库导入需要 **v5.8.0**；
 > 这一页描述的接口 —— `require('@electerm/widget-api')`、require 白名单、`electerm.styles` ——
 > 需要 **v5.12.0** 或更新版本。
->
-> **不向后兼容。** 旧的那套契约已经删掉了：widget 不能再 `require('electron')`，也没有兼容层。
-> 用 `webContents.insertCSS`、`webContents.executeJavaScript`、`safeStorage`、`shell`、`session` 写的
-> widget 必须移植，对照表在 §13。examples 仓库和
-> [widgets.electerm.org](https://widgets.electerm.org) 上的 widget 都已经改完。
 
 ### 1. 两种 widget
 
@@ -869,7 +843,7 @@ widget 就是这么做的。没提交的仓库能装上，但加载时会 `Canno
 auto-run。上面 `configs` 里那个叫 `autoRun` 的开关就是把它放进自动运行列表的开关；
 `electerm.autoRun: true` 对没有表单的 widget 起同样作用。
 
-两个钩子让「纯 CSS」也能干以前必须写脚本的事：
+两个钩子让「纯 CSS」也能干否则得写脚本的事：
 
 - **`styles` 是运行实例的属性。** widget 停了、或者应用退出时它没在运行，就不会有 `<style>` 留下，
   过期的主题不可能比创建它的东西活得久
@@ -982,6 +956,8 @@ module.exports = {
 - `singleInstance: true` 禁止第二个并发实例
 - **auto-run**：声明一个名为 `autoRun` 的 boolean 配置，或者清单里写 `electerm.autoRun: true`；
   实例会在 `start()` 解析后、以及每次应用启动时被拉起来
+- **Run / Stop / 删除**：Stop 只是停 —— widget 还在 auto-run 列表里，下次启动照样起来。**运行实例**
+  列表里一行的 ✕ 是删除：停掉实例，同时把它从 auto-run 列表里摘掉，所以刷新窗口不会再冒出来
 
 **`ctx` 和 `api` 的分工** —— 两者写的是同一份日志，`ctx` 只在 `widgetRun` 里，`api` 在模块任何地方：
 
@@ -1238,25 +1214,7 @@ module.exports = {
 重新导入（确认覆盖），打开 widget，填个名字，点 **Run**。id 必须等于安装后的目录名，所以
 `electerm.id` 和文件夹名要保持一致。
 
-### 13. 从旧契约迁移
-
-| 以前 | 现在 |
-| --- | --- |
-| `require('electron').webContents.insertCSS(css)` | `api.css.apply(css)`，或者清单里的 `electerm.styles` |
-| `webContents.executeJavaScript` 去开关样式 | 纯 CSS 钩子 `:root[data-terminal-background="default"]` |
-| `new Notification(...).show()` | `api.notify({ title, message })` |
-| `safeStorage.isEncryptionAvailable/encryptString/decryptString` | `api.secret.available/encrypt/decrypt`（base64 字符串） |
-| `shell.openExternal(url)` | `api.openExternal(url)` |
-| `session.defaultSession.resolveProxy(url)` | `api.net.resolveProxy(url)` |
-| `clipboard.readText/writeText` | `api.clipboard.read/write` |
-| `dialog.showOpenDialog/showSaveDialog` | `api.dialog.open/save` |
-| `did-finish-load` 重新插入循环 | 不需要：渲染层按运行实例重建标签 |
-| widget UI 里的 `window.electerm` | 没变 |
-
-只在某个能力真的可选时才加 `api.isWebApp` / `api.capabilities` 判断；需要原生能力的 widget 应该先判断
-再说清楚，而不是抛一串堆栈。
-
-### 14. 排错
+### 13. 排错
 
 | 看到的现象 | 原因 |
 | --- | --- |
@@ -1266,7 +1224,7 @@ module.exports = {
 | `style file must stay inside the widget folder` / `cannot read style.css` | `electerm.styles` 里的路径跑到文件夹外，或文件不存在 |
 | `package.json is not valid JSON` | 多个逗号，或者写了注释 |
 | `not a folder` / `no widget package.json` | 选的是上级目录或一个文件 |
-| `widget <id> may not require 'electron'` | 这个 widget 早于这套接口 —— 移植它（§13） |
+| `widget <id> may not require 'electron'` | 这个 widget 直接 require 了 `electron` —— 改用 `@electerm/widget-api` |
 | `widget <id> may not require '../lib/x': it resolves outside the widget folder` | widget 伸手去拿应用内部模块了，必须用 `@electerm/widget-api` |
 | `widget api dialog.open is not available in the web app; …` | 宿主做不到 —— 判断 `api.capabilities`，改用 UI 一侧的调用 |
 | `widget <id> is not running, so it has no stylesheet to change` | 在 config 模式的 action 里或 stop 之后调了 `api.css.apply`；改成 `instance` widget，或者声明 `styles` |
@@ -1282,7 +1240,7 @@ module.exports = {
 | `the host is rate limiting anonymous downloads` | AtomGit 429，等一分钟再试 |
 | 从 URL 导入后立刻 `Cannot find module 'express'` | 那个仓库没提交 `node_modules`，而导入过程永远不会跑 `npm install` |
 
-### 15. 需要知道的限制
+### 14. 需要知道的限制
 
 - **碰不到应用内部代码，也没有自由 `require`。** 只有 Node 内置模块和 widget 自己的文件（含自己的
   `node_modules`）；`electron` 和文件夹之外的一切都被拒。内置的 MCP Server widget 正是因此搬不过来：
