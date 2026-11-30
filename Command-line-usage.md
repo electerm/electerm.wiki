@@ -101,7 +101,9 @@ electerm --mcp --mcp-config-file "./my settings/mcp.json"
 electerm --mcp --mcp-config-file ./mcp.json console.vv
 ```
 
-The last command also opens the positional connection file `console.vv`. In single-instance mode, quit the running Electerm instance before using `--mcp`. Saved MCP Auto Run takes precedence, and multi-instance mode skips CLI startup. For a sample JSON file and client authentication, see the [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#start-mcp-from-the-command-line).
+The last command also opens the positional connection file `console.vv`. In single-instance mode, quit the running Electerm instance before using `--mcp`. Saved MCP Auto Run takes precedence, and multi-instance mode skips CLI startup.
+
+For agent setup, run `electerm --help` and look for **Connect an MCP client**. Set a random `apiKey` in the private JSON file and configure the client to send that value in `Authorization: Bearer <apiKey>` over Streamable HTTP. The default endpoint is `http://127.0.0.1:30837/mcp`. [Unattended agent setup](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#connect-an-unattended-ai-agent)
 
 ## Electerm Environment Variables
 
@@ -265,7 +267,9 @@ electerm --mcp --mcp-config-file "./my settings/mcp.json"
 electerm --mcp --mcp-config-file ./mcp.json console.vv
 ```
 
-最后一条命令还会打开作为位置参数传入的连接文件 `console.vv`。在单实例模式下使用 `--mcp` 前，请先退出已运行的 Electerm。已启用的 MCP 自动运行配置优先；多实例模式也会跳过命令行启动。JSON 配置示例和客户端认证方法见 [MCP 组件使用指南](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#从命令行启动-mcp)。
+最后一条命令还会打开作为位置参数传入的连接文件 `console.vv`。在单实例模式下使用 `--mcp` 前，请先退出已运行的 Electerm。已启用的 MCP 自动运行配置优先；多实例模式也会跳过命令行启动。
+
+配置智能体时，运行 `electerm --help`，查找 **Connect an MCP client**。在仅当前账户可读的 JSON 文件中设置随机 `apiKey`，并让客户端通过 Streamable HTTP 在每次请求的 `Authorization: Bearer <apiKey>` 中发送同一密钥。默认端点为 `http://127.0.0.1:30837/mcp`。[无人值守智能体配置示例](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#连接无人值守的-ai-智能体)
 
 ## Electerm 环境变量
 
