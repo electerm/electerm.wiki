@@ -50,9 +50,22 @@ To set widget options, save a JSON object such as this one as `mcp.json`:
 
 Run `electerm --mcp --mcp-config-file ./mcp.json`. This example listens on port 30937 and disables bookmark and SFTP tools. Omitted fields use widget defaults. CLI startup accepts loopback addresses. Use the widget UI to configure persistent **Auto Run**.
 
-- **API key.** Omitting `apiKey` or leaving it blank reuses the widget’s saved key, generating one on first use. For an unattended client, supply your own `apiKey` in the file and use the same key in the client’s Bearer header. Restrict the file to your account (for example, `chmod 600 mcp.json` on macOS or Linux). The copied URL also contains the key.
+- **API key.** Omitting `apiKey` or leaving it blank reuses the widget’s saved key, generating one on first use. Restrict the file to your account (for example, `chmod 600 mcp.json` on macOS or Linux). The copied URL also contains the key.
 - **Auto Run and multi-instance mode.** An enabled MCP Auto Run entry takes precedence and uses its saved settings. Multi-instance mode also skips CLI startup. In either case Electerm shows a notice and leaves the CLI file unread.
 - **Retry and restart.** If the port is busy, free it and reload the window to retry. Electerm’s **Restart** action drops the one-launch flags. To apply another file, quit and launch again.
+
+#### Connect an unattended AI agent
+
+Run `electerm --help` and look for **Connect an MCP client**. To give the agent’s MCP client a known credential:
+
+1. Generate a random key and save it in a private `mcp.json`. Replace the placeholder with the generated value.
+
+   ```json
+   {"apiKey": "<replace with your random key>"}
+   ```
+
+2. Quit Electerm and run `electerm --mcp --mcp-config-file ./mcp.json`. If MCP **Auto Run** is enabled, set the same key in the widget’s saved settings or turn Auto Run off before launching.
+3. After unlock, configure the agent’s MCP client to use **Streamable HTTP** at `http://127.0.0.1:30837/mcp`. Send `Authorization: Bearer <apiKey>` on each request, replacing `<apiKey>` with the value from the file. If you set a custom port, use it in the URL. Keep the key in the client’s credential settings and out of the model prompt.
 
 ### Architecture
 
@@ -838,9 +851,22 @@ MCP 组件可以配置以下选项：
 
 运行 `electerm --mcp --mcp-config-file ./mcp.json`。这个例子使用 30937 端口，并关闭书签和 SFTP 工具。省略的字段使用组件默认值。命令行启动支持回环地址。如需每次启动都运行，可在组件界面开启**自动运行**。
 
-- **API 密钥。** 省略 `apiKey` 或将其留空时，组件会复用已保存的密钥，首次使用时自动生成。无人值守的客户端可以使用配置文件中指定的 `apiKey`，并在请求的 Bearer 认证头中发送同一个值。请将文件权限限制为仅当前账户可读，例如在 macOS 或 Linux 上执行 `chmod 600 mcp.json`。复制的 URL 也包含密钥。
+- **API 密钥。** 省略 `apiKey` 或将其留空时，组件会复用已保存的密钥，首次使用时自动生成。请将文件权限限制为仅当前账户可读，例如在 macOS 或 Linux 上执行 `chmod 600 mcp.json`。复制的 URL 也包含密钥。
 - **自动运行与多实例模式。** 已开启的 MCP 自动运行配置优先，组件使用其保存的设置。多实例模式也会跳过命令行启动。这两种情况下，Electerm 都会显示提示，并跳过读取 CLI 配置文件。
 - **重试与重启。** 如果端口被占用，释放端口后重新加载窗口即可重试。应用内的**重启**操作会清除本次 MCP 启动参数。要换用另一个文件，请退出应用并重新启动。
+
+#### 连接无人值守的 AI 智能体
+
+运行 `electerm --help`，查找 **Connect an MCP client**。要让智能体的 MCP 客户端使用预先配置的密钥，可按以下步骤操作。
+
+1. 生成随机密钥，将下面的占位符替换为实际值，保存到仅当前账户可读的 `mcp.json`。
+
+   ```json
+   {"apiKey": "<替换为生成的随机密钥>"}
+   ```
+
+2. 退出 Electerm，再运行 `electerm --mcp --mcp-config-file ./mcp.json`。如果 MCP 已开启**自动运行**，请在组件的已保存设置中填入同一密钥，或在启动前关闭自动运行。
+3. 解锁后，将智能体 MCP 客户端的传输方式设为 **Streamable HTTP**，端点设为 `http://127.0.0.1:30837/mcp`。每次请求都发送 `Authorization: Bearer <apiKey>`，将 `<apiKey>` 替换为文件中的密钥。如果指定了其他端口，请同步更新端点。密钥保存在客户端的凭据设置中，无需写入模型提示词。
 
 ### 架构
 
