@@ -37,6 +37,8 @@ electerm -bo "/home/root/works.csv"
 - ssh: electerm -tp "ssh" -opts '{"title": "some ssh","host": "192.168.1.5","username": "xxx","password": "yyyy","runScripts": [{"script": "cd xxx", "delay": 100}]}'
 
 Options:
+  --mcp                            start the MCP Server widget for this launch
+  --mcp-config-file <path>         read MCP widget options from JSON (requires --mcp)
   -V, --version                    output the version number
   -t, --title [Tab Name]           Specify the title of the new tab
   -l, --user <user>                specify a login name
@@ -88,6 +90,18 @@ Other opts can be used:
   "sshTunnelResults": []
 };
 ```
+
+### Start the MCP Server widget
+
+For builds that include [PR #4864](https://github.com/electerm/electerm/pull/4864), use `--mcp` on a fresh launch and optionally pass a JSON file of widget settings with `--mcp-config-file <path>`.
+
+```sh
+electerm --mcp
+electerm --mcp --mcp-config-file "./my settings/mcp.json"
+electerm --mcp --mcp-config-file ./mcp.json console.vv
+```
+
+The last command also opens the positional connection file `console.vv`. In single-instance mode, quit the running Electerm instance before using `--mcp`. Saved MCP Auto Run takes precedence, and multi-instance mode skips CLI startup. For a sample JSON file and client authentication, see the [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#start-mcp-from-the-command-line).
 
 ## Electerm Environment Variables
 
@@ -187,6 +201,8 @@ electerm -bo "/home/root/works.csv"
 - ssh: electerm -tp "ssh" -opts '{"title": "some ssh","host": "192.168.1.5","username": "xxx","password": "yyyy","runScripts": [{"script": "cd xxx", "delay": 100}]}'
 
 选项：
+  --mcp                            为本次启动开启 MCP Server 组件
+  --mcp-config-file <path>         从 JSON 文件读取 MCP 组件选项（需同时传入 --mcp）
   -V, --version                    输出版本号
   -t, --title [Tab Name]           指定新标签的标题
   -l, --user <user>                指定登录名
@@ -238,6 +254,18 @@ electerm -bo "/home/root/works.csv"
   "sshTunnelResults": []
 };
 ```
+
+### 启动 MCP Server 组件
+
+使用包含 [PR #4864](https://github.com/electerm/electerm/pull/4864) 的版本时，可在启动 Electerm 时传入 `--mcp`。要指定组件设置，可同时传入 `--mcp-config-file <路径>`，指向 JSON 配置文件。
+
+```sh
+electerm --mcp
+electerm --mcp --mcp-config-file "./my settings/mcp.json"
+electerm --mcp --mcp-config-file ./mcp.json console.vv
+```
+
+最后一条命令还会打开作为位置参数传入的连接文件 `console.vv`。在单实例模式下使用 `--mcp` 前，请先退出已运行的 Electerm。已启用的 MCP 自动运行配置优先；多实例模式也会跳过命令行启动。JSON 配置示例和客户端认证方法见 [MCP 组件使用指南](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide#从命令行启动-mcp)。
 
 ## Electerm 环境变量
 

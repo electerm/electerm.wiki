@@ -17,7 +17,7 @@ The MCP (Model Context Protocol) widget is a built-in Electerm widget that expos
 - **HTTP Server**: Runs a local HTTP server (default: `http://127.0.0.1:30837/mcp`)
 - **Server-Sent Events (SSE)**: Uses SSE for real-time communication
 - **Session Management**: Supports multiple concurrent sessions with unique session IDs
-- **CORS Support**: Allows cross-origin requests for web-based integrations
+- **Client authentication**: MCP clients authenticate with an API key
 - **IPC Communication**: Uses Electron's IPC to communicate with the main Electerm application
 - **Configurable APIs**: Enable/disable different API groups based on needs
 - **SFTP Support**: Full SFTP operations (list, stat, read, delete, upload, download)
@@ -33,6 +33,26 @@ The MCP widget can be configured with the following options:
 - **Enable Bookmark Groups**: Enable bookmark group APIs (default: `true`)
 - **Enable SFTP**: Enable SFTP APIs (list, stat, read, delete, upload, download, trzsz) (default: `true`)
 - **Enable Settings**: Enable settings APIs (default: `false`)
+
+### Start MCP from the command line
+
+In builds that include [PR #4864](https://github.com/electerm/electerm/pull/4864), quit Electerm and run `electerm --mcp` to start the widget for one launch. If the app is password-protected, unlock it first. The default endpoint is `http://127.0.0.1:30837/mcp`. In **Widgets**, select the running **MCP Server** and use **Copy URL** to get the authenticated URL for your client.
+
+To set widget options, save a JSON object such as this one as `mcp.json`:
+
+```json
+{
+  "port": 30937,
+  "enableBookmarks": false,
+  "enableSftp": false
+}
+```
+
+Run `electerm --mcp --mcp-config-file ./mcp.json`. This example listens on port 30937 and disables bookmark and SFTP tools. Omitted fields use widget defaults. CLI startup accepts loopback addresses. Use the widget UI to configure persistent **Auto Run**.
+
+- **API key.** Omitting `apiKey` or leaving it blank reuses the widget’s saved key, generating one on first use. For an unattended client, supply your own `apiKey` in the file and use the same key in the client’s Bearer header. Restrict the file to your account (for example, `chmod 600 mcp.json` on macOS or Linux). The copied URL also contains the key.
+- **Auto Run and multi-instance mode.** An enabled MCP Auto Run entry takes precedence and uses its saved settings. Multi-instance mode also skips CLI startup. In either case Electerm shows a notice and leaves the CLI file unread.
+- **Retry and restart.** If the port is busy, free it and reload the window to retry. Electerm’s **Restart** action drops the one-launch flags. To apply another file, quit and launch again.
 
 ### Architecture
 
@@ -62,6 +82,7 @@ The MCP widget consists of several key components:
 3. **Initialize Session**:
    ```json
    POST /mcp
+   Authorization: Bearer <apiKey>
    Content-Type: application/json
    Accept: application/json, text/event-stream
 
@@ -616,10 +637,12 @@ The MCP widget consists of several key components:
 
 ### Complete Example
 
-Here's a complete example showing how to initialize a session and perform operations:
+Provide the widget key to this example through the client environment variable `ELECTERM_MCP_API_KEY`.
 
 ```javascript
-const axios = require('axios');
+const axios = require('axios').create({
+  headers: { Authorization: `Bearer ${process.env.ELECTERM_MCP_API_KEY}` }
+});
 
 async function example() {
   const serverUrl = 'http://127.0.0.1:30837/mcp';
@@ -659,10 +682,7 @@ async function example() {
       }
     });
 
-    // Parse SSE response
-    const toolsData = JSON.parse(toolsResponse.data.split('\n')
-      .find(line => line.startsWith('data: '))
-      .substring(6));
+    const toolsData = toolsResponse.data;
 
     console.log('Available tools:', toolsData.result.tools.map(t => t.name));
 
@@ -672,7 +692,7 @@ async function example() {
       id: 3,
       method: 'tools/call',
       params: {
-        name: 'open_electerm_local_terminal',
+        name: 'open_electerm_tab_local',
         arguments: {}
       }
     }, {
@@ -746,18 +766,14 @@ Common error codes:
 - `-32602`: Invalid params
 - `-32601`: Method not found
 
-### CORS Configuration
+### Browser requests
 
-The server is configured with permissive CORS headers:
-- `Access-Control-Allow-Origin: *`
-- `Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS`
-- `Access-Control-Allow-Headers: Content-Type, mcp-session-id`
+The server rejects requests with an `Origin` header. Connect through a native MCP client.
 
 ### Security Notes
 
 - The server runs locally by default
-- CORS is enabled for cross-origin access
-- No authentication is implemented - use at your own risk
+- Use `Authorization: Bearer <apiKey>` on MCP requests or supply the authenticated URL from **Copy URL**.
 - Consider firewall rules if exposing to network
 - Session IDs are generated server-side for each new session
 - Requests timeout after 30 seconds by default
@@ -789,7 +805,7 @@ MCP (Model Context Protocol) 组件是 Electerm 的内置组件，通过模型�
 - **HTTP 服务器**：运行本地 HTTP 服务器（默认：`http://127.0.0.1:30837/mcp`）
 - **服务器发送事件 (SSE)**：使用 SSE 进行实时通信
 - **会话管理**：支持多个并发会话，具有唯一的会话 ID
-- **CORS 支持**：允许跨域请求，支持网页集成
+- **客户端认证**：MCP 客户端通过 API 密钥认证
 - **IPC 通信**：使用 Electron 的 IPC 与主 Electerm 应用程序通信
 - **可配置 API**：根据需要启用/禁用不同的 API 组
 - **SFTP 支持**：完整的 SFTP 操作（列表、stat、读取、删除、上传、下载）
@@ -805,6 +821,26 @@ MCP 组件可以配置以下选项：
 - **启用书签组**：启用书签组 API（默认：`true`）
 - **启用 SFTP**：启用 SFTP API（列表、stat、读取、删除、上传、下载、trzsz）（默认：`true`）
 - **启用设置**：启用设置 API（默认：`false`）
+
+### 从命令行启动 MCP
+
+使用包含 [PR #4864](https://github.com/electerm/electerm/pull/4864) 的版本时，先退出 Electerm，再运行 `electerm --mcp`，即可为本次启动开启组件。如果启用了应用密码，组件会在解锁后启动。默认端点是 `http://127.0.0.1:30837/mcp`。在**组件**面板中选中正在运行的 **MCP Server**，点击**复制 URL**，即可获得供客户端使用的带密钥地址。
+
+要指定组件选项，可以将下面的 JSON 对象保存为 `mcp.json`：
+
+```json
+{
+  "port": 30937,
+  "enableBookmarks": false,
+  "enableSftp": false
+}
+```
+
+运行 `electerm --mcp --mcp-config-file ./mcp.json`。这个例子使用 30937 端口，并关闭书签和 SFTP 工具。省略的字段使用组件默认值。命令行启动支持回环地址。如需每次启动都运行，可在组件界面开启**自动运行**。
+
+- **API 密钥。** 省略 `apiKey` 或将其留空时，组件会复用已保存的密钥，首次使用时自动生成。无人值守的客户端可以使用配置文件中指定的 `apiKey`，并在请求的 Bearer 认证头中发送同一个值。请将文件权限限制为仅当前账户可读，例如在 macOS 或 Linux 上执行 `chmod 600 mcp.json`。复制的 URL 也包含密钥。
+- **自动运行与多实例模式。** 已开启的 MCP 自动运行配置优先，组件使用其保存的设置。多实例模式也会跳过命令行启动。这两种情况下，Electerm 都会显示提示，并跳过读取 CLI 配置文件。
+- **重试与重启。** 如果端口被占用，释放端口后重新加载窗口即可重试。应用内的**重启**操作会清除本次 MCP 启动参数。要换用另一个文件，请退出应用并重新启动。
 
 ### 架构
 
@@ -834,6 +870,7 @@ MCP 组件由几个关键组件组成：
 3. **初始化会话**：
    ```json
    POST /mcp
+   Authorization: Bearer <apiKey>
    Content-Type: application/json
    Accept: application/json, text/event-stream
 
@@ -1388,10 +1425,12 @@ MCP 组件由几个关键组件组成：
 
 ### 完整示例
 
-以下是一个完整的示例，展示如何初始化会话并执行操作：
+运行示例前，在客户端环境变量 `ELECTERM_MCP_API_KEY` 中提供组件密钥。
 
 ```javascript
-const axios = require('axios');
+const axios = require('axios').create({
+  headers: { Authorization: `Bearer ${process.env.ELECTERM_MCP_API_KEY}` }
+});
 
 async function example() {
   const serverUrl = 'http://127.0.0.1:30837/mcp';
@@ -1431,10 +1470,7 @@ async function example() {
       }
     });
 
-    // 解析 SSE 响应
-    const toolsData = JSON.parse(toolsResponse.data.split('\n')
-      .find(line => line.startsWith('data: '))
-      .substring(6));
+    const toolsData = toolsResponse.data;
 
     console.log('Available tools:', toolsData.result.tools.map(t => t.name));
 
@@ -1444,7 +1480,7 @@ async function example() {
       id: 3,
       method: 'tools/call',
       params: {
-        name: 'open_electerm_local_terminal',
+        name: 'open_electerm_tab_local',
         arguments: {}
       }
     }, {
@@ -1518,18 +1554,14 @@ MCP 服务器提供详细的错误响应：
 - `-32602`：无效参数
 - `-32601`：方法未找到
 
-### CORS 配置
+### 浏览器请求
 
-服务器配置了宽松的 CORS 头部：
-- `Access-Control-Allow-Origin: *`
-- `Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS`
-- `Access-Control-Allow-Headers: Content-Type, mcp-session-id`
+服务器会拒绝带有 `Origin` 请求头的请求。请使用原生 MCP 客户端连接。
 
 ### 安全注意事项
 
 - 服务器默认在本地运行
-- 已启用 CORS 以允许跨域访问
-- 未实现身份验证 - 使用时请自行承担风险
+- 在 MCP 请求中使用 `Authorization: Bearer <apiKey>`，或使用**复制 URL** 提供的带密钥地址。
 - 如果暴露到网络，请考虑防火墙规则
 - 会话 ID 由服务器端为每个新会话生成
 - 请求默认在 30 秒后超时
