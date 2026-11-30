@@ -20,7 +20,8 @@ That is the contract, not a bug. It is also why `tmux` with `set -g mouse on`,
 enabled, and only the moments when you actually hold **Alt** are forwarded to the
 program. The wheel is never gated.
 
-- UI path: **Settings → Terminal → mouse event requires alt key**
+- Set the global default under **Settings → Terminal → Mouse event requires alt key**.
+- For the current tab, open **Session toolbar → ⋮ → Mouse event requires alt key**. The reset arrow beside the option makes this tab follow the global setting again.
 - Default: **off**
 - Since: **v5.5.66**
 
@@ -40,7 +41,7 @@ holding Alt for those, which is slower than the modifier-gesture other terminals
 | --- | --- | --- |
 | plain drag | sent to the app, **no** local selection | **selects locally**, survives mouseup |
 | wheel | sent to the app | **still sent to the app**, no modifier needed |
-| plain right click | a right-click report is sent to the app (the context menu still opens) | local only — no report reaches the app |
+| plain right click | uses the configured right-click action (menu, paste or pass through to the app) | local only — no report reaches the app |
 | Alt+click | sent to the app | sent to the app |
 | Alt+drag | sent to the app | sent to the app, **no** local selection |
 | no app asking for mouse events | local selection | identical — the option is inert |
@@ -84,8 +85,7 @@ never gets stuck if you alt-tab away with Alt held.
 This is one of a handful of terminal options pushed straight into the live xterm
 instance instead of being fixed at boot. Toggle it in a running SSH session with
 tmux already open and it takes effect immediately — no reconnect, no new tab, no
-lost scrollback. It is also in the data-sync key list, so the choice follows your
-other settings to your other machines.
+lost scrollback. The global preference can sync across machines. A toolbar override applies only to the current tab.
 
 ### How this compares to other terminals
 
@@ -138,7 +138,8 @@ Before turning this on, try these — they cost nothing:
 **鼠标事件需要按下 Alt 键**把默认关系反过来：本地选中一直保持可用，只有你**按住
 Alt** 的那一刻才转发给远端程序。滚轮永远不被门禁。
 
-- 界面路径：**设置 → 终端 → 鼠标事件需要按下 Alt 键**
+- 在 **设置 → 终端 → 鼠标事件需要按下 Alt 键** 中设置全局默认值。
+- 要只修改当前标签页，请打开 **会话工具栏 → ⋮ → 鼠标事件需要按下 Alt 键**。点击选项旁的重置箭头，即可恢复跟随全局设置。
 - 默认：**关闭**
 - 起始版本：**v5.5.66**
 
@@ -156,7 +157,7 @@ Alt** 的那一刻才转发给远端程序。滚轮永远不被门禁。
 | --- | --- | --- |
 | 普通拖拽 | 发给远端程序，**没有**本地选中 | **本地选中**，松手保留 |
 | 滚轮 | 发给远端程序 | **依然发给远端程序**，不需要按修饰键 |
-| 普通右键点击 | 右键报告发给远端程序（右键菜单照常弹出） | 本地处理——右键报告不再发给远端 |
+| 普通右键点击 | 按右键设置处理（打开菜单、粘贴或交给远端程序） | 本地处理——右键报告不再发给远端 |
 | Alt+点击 | 发给远端程序 | 发给远端程序 |
 | Alt+拖拽 | 发给远端程序 | 发给远端程序，**没有**本地选中 |
 | 没有程序申请鼠标事件 | 本地选中 | 完全相同——这个选项是惰性的 |
@@ -189,8 +190,7 @@ Shift+方向键，或者用程序自带的复制模式。
 ### 不用重连就生效
 
 这是少数几个被直接写进运行中终端实例的选项之一，而不是在启动时定死的。在跑着 tmux 的
-SSH 会话里直接切换立刻生效——不用重连、不用开新标签、丢不了回滚区。它同时也在数据同步的
-键列表里，所以这个选择会跟着你的其他设置走到别的机器上。
+SSH 会话里直接切换立刻生效——不用重连、不用开新标签、丢不了回滚区。全局设置可以同步到其他设备；工具栏中的临时设置只对当前标签页生效。
 
 ### 和其他终端的对比
 
