@@ -131,13 +131,35 @@ An optional proxy URL for routing AI API requests. Useful when the AI provider i
 11. Click **Save** to save your settings.
 12. (Optional) Click **Test Connection** to verify your configuration works before saving.
 
-## Config History
+## Saved Configurations
 
-Every saved configuration is automatically stored in the **Config History** section below the form. You can click any history item to quickly reload a previous configuration. History items are labeled by their **Name** (or model + role if no name is set). Up to 20 items are kept.
+You can keep multiple AI configurations. The AI configs list in Settings lets you **apply**, **duplicate** (the copy is named "<name> (copy)"), or delete each configuration, and the active one can also be switched from the chat panel header. There is no count limit.
+
+Upgrading from an older version migrates the previous **Config History** (up to 20 entries) into saved configurations automatically.
 
 ## AI Suggestions Cache
 
 electerm caches AI suggestions locally to reduce redundant API calls. The cache count is displayed at the bottom of the config form. You can click **Clear** to clear the cache at any time.
+
+## Chat Attachments and Retry
+
+The AI chat panel accepts attachments via the attach button or drag-and-drop:
+
+- Images: PNG, JPEG, WebP, GIF — up to 5 MB per message.
+- Text files: up to 50 KB each, 100 KB total per message (longer content is truncated).
+
+If a request fails, the message offers retry actions: **Retry with selected model** (switch to another configuration/model first, then retry), **Switch to Agent to retry**, and **Retry without earlier images** (keeps earlier text but drops images, useful for models without vision support).
+
+## Agent Mode Approval
+
+Agent mode has an approval-mode selector next to the Ask/Agent switch:
+
+- **Manual approval** (default): every acting tool call opens a permission dialog showing the tool, target tab/host and exact command, with credentials redacted. You can approve once, always allow that exact command (allowlist, up to 200 entries), or cancel the run.
+- **Auto approval**: acting tools run without asking — use it only on sessions and tasks you trust.
+
+Read-only operations (listing tabs/bookmarks/settings, reading terminal output, browsing SFTP) never require approval. The agent can also create themes, quick commands and bookmarks for your review (created quick commands are never run automatically), and discover and update application settings (`list_settings` / `update_setting`, validated against the settings catalog). Approval mode and the allowlist are stored on this device only and are not synced.
+
+See also: [Run tasks with agent mode](https://docs.electerm.org/ai-agent/).
 
 ## Notes
 
@@ -277,13 +299,35 @@ AI 服务提供的个人 API 密钥，用于验证您的请求。请保管好这
 11. 点击 **保存** 保存设置。
 12. （可选）点击 **测试连接** 在保存前验证配置是否有效。
 
-## 配置历史
+## 已保存配置
 
-每次保存的配置都会自动存储在表单下方的 **配置历史** 区域。您可以点击任意历史条目快速重新加载之前的配置。历史条目以其 **名称** 标记（如未设置名称，则显示模型和角色）。最多保留 20 条记录。
+可以保存多套 AI 配置。在 设置 的 AI 配置列表中，可对每个配置执行**应用**、**复制**（副本命名为"原名称 (复制)"）或删除，也可以直接在聊天面板顶部切换当前配置，数量不限。
+
+从旧版本升级时，原来的**配置历史**（最多 20 条）会自动迁移为已保存配置。
 
 ## AI 建议缓存
 
 electerm 会在本地缓存 AI 建议，以减少重复的 API 调用。缓存数量显示在配置表单底部。您可以随时点击 **清除** 按钮清空缓存。
+
+## 聊天附件与重试
+
+AI 聊天面板支持通过附件按钮或拖拽添加附件：
+
+- 图片：PNG、JPEG、WebP、GIF——每条消息最多 5 MB。
+- 文本文件：单个最多 50 KB，每条消息合计最多 100 KB（超长内容会截断）。
+
+请求失败时，消息上提供重试操作：**Retry with selected model**（先切换到其他配置/模型再重试）、**Switch to Agent to retry**（切换到 Agent 重试）、**Retry without earlier images**（保留之前的文字但去掉图片，适合不支持视觉的模型）。
+
+## Agent 模式审批
+
+Agent 模式在 Ask/Agent 切换旁提供审批模式选择器：
+
+- **手动审批**（默认）：每个动作类工具调用都会弹出权限对话框，展示工具、目标标签页/主机和完整命令，凭据已脱敏。可以只批准一次、永久允许这条完全相同的命令（白名单，最多 200 条），或取消整个任务。
+- **自动审批**：动作类工具不再询问直接执行——只在你信任的会话和任务上使用。
+
+只读操作（列标签页/书签/设置、读终端输出、浏览 SFTP）无需审批。Agent 还能创建主题、快捷命令和书签供你检查（创建的快捷命令绝不会自动运行），并能发现和修改应用设置（`list_settings` / `update_setting`，按设置目录校验）。审批模式和白名单仅保存在本机，不参与同步。
+
+另见：[用智能体模式执行任务](https://docs.electerm.org/zh-cn/ai-agent/)。
 
 ## 注意事项
 
