@@ -24,3 +24,7 @@ This page contains links to all available wiki pages. Click on any link below to
 - [Mouse events require Alt / 鼠标事件需要按下 Alt 键](Mouse-events-require-alt)
 - [Backspace sequence / 退格键序列](Terminal-Backspace-sequence)
 - [Shift+Enter sequence / Shift+Enter 发送序列](Terminal-Shift-Enter-sequence)
+
+## Serial port / 串口
+
+- [Serial port control panel / 串口控制面板](Serial-port-control-panel) — DTR / RTS / break, view of received data, send raw bytes / 控制线、接收数据显示与原始字节发送
