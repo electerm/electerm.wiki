@@ -28,3 +28,7 @@ This page contains links to all available wiki pages. Click on any link below to
 ## Serial port / 串口
 
 - [Serial port control panel / 串口控制面板](Serial-port-control-panel) — DTR / RTS / break, view of received data, send raw bytes / 控制线、接收数据显示与原始字节发送
+
+## FTP
+
+- [FTP passive mode (PASV and EPSV) / FTP 被动模式（PASV 和 EPSV）](FTP-passive-mode) — When login works but folders or transfers fail / 登录成功但无法列出目录或传输文件
